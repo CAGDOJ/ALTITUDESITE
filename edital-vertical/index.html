@@ -150,7 +150,7 @@
     <button data-view="cronograma">▤ Cronograma</button>
     <button data-view="monitor">♢ Monitor de Editais</button>
   </nav>
-  <div class="sideFoot">Nenhum edital pré-carregado.<div class="build">Versão 25 · 19/11/2026</div></div>
+  <div class="sideFoot">Nenhum edital pré-carregado.<div class="build">Versão 26 · 28/12/2026</div></div>
 </aside>
 <main class="main">
 <header class="top">
@@ -227,7 +227,8 @@
 <nav class="bottom"><button class="active" data-view="inicio">⌂<br>Início</button><button data-view="editais">▣<br>Editais</button><button data-view="novo">＋<br>Novo</button><button data-view="monitor">♢<br>Monitor</button><button data-view="desempenho">↗<br>Desempenho</button></nav>
 
 <script type="module">
-import { setupStudyV25 } from "./study-v25.js?v=25.2";
+import {readRoles,outline,scan} from "./leitura.mjs";
+import { setupStudyV25 } from "./study-v26.js";
 let studyV25=null;
 let topics=[];
 let currentFile=null;
@@ -706,12 +707,14 @@ async function setFile(f){
     '</div>';
 
   try{
-    const {text,pages,annexStart,firstPageText}=await readProgrammaticAnnex(currentFile,(msg)=>{
+    const {text,pages,annexStart,firstPageText,fullText}=await readProgrammaticAnnex(currentFile,(msg)=>{
       const p=qs('#analysisProgress');
       if(p)p.textContent=msg;
     });
 
-    const sections=extractCargoSections(text);
+    let sections=readRoles(fullText);
+    if(!sections.length)sections=extractCargoSections(text).filter(x=>!/^\/?área$|\b(de|da|do)$/i.test(x.cargo.trim()));
+    if(fullText.includes('[OCR indisponível'))alert('Uma ou mais páginas ficaram sem OCR. Confira o programa no PDF antes de salvar.');
     examInfo={...extractExamInfo(firstPageText),file:currentFile.name};
     pendingAnalysis={sections,pages,annexStart,examInfo};
 
@@ -778,7 +781,11 @@ async function readProgrammaticAnnex(file,onProgress){
   // Não presumimos que o conteúdo programático está sempre no Anexo I.
   for(let p=1;p<=total;p++){
     onProgress?.('Lendo e pesquisando os cargos... página '+p+' de '+total);
-    const txt=await pageText(doc,p);
+    let txt=await pageText(doc,p);
+    if(txt.replace(/\s/g,'').length<25){
+      onProgress?.('Reconhecimento de imagem em português · página '+p);
+      try{txt=await scan(doc,p)||txt}catch{txt+='\n[OCR indisponível na página '+p+']'}
+    }
     pageTexts.push(txt);
     if(p===1)firstPageText=txt;
     if(p%20===0)await new Promise(resolve=>setTimeout(resolve,0));
@@ -1265,18 +1272,25 @@ function showCargoStep(sections,pages){
     '<div class="card" style="box-shadow:none;border:2px solid #cfe2ff">'+
       '<div style="font-size:12px;font-weight:800;color:var(--blue);margin-bottom:6px">ETAPA 2 DE 3</div>'+
       '<h2 style="margin:0 0 6px">Escolha o cargo</h2>'+
-      '<p class="muted">O PDF foi carregado. Foram identificados <b>'+sections.length+'</b> cargo(s) no Anexo I. Escolha qual conteúdo programático deseja verticalizar.</p>'+
+      '<p class="muted">O PDF foi carregado. Foram identificados <b>'+sections.length+'</b> cargo(s) no documento. Escolha qual conteúdo programático deseja verticalizar.</p>'+
       '<div id="cargoChoices" style="display:grid;gap:12px;margin-top:16px">'+
       sections.map((s,i)=>
         '<button class="btn secondary cargoChoice" data-i="'+i+'" '+
         'style="text-align:left;padding:16px;font-size:16px;border:1px solid #cfe2ff">'+
-        '🎯 '+esc(s.cargo)+
+        '🎯 '+esc(s.cargo)+(s.page?' · pág. '+s.page:'')+
         '</button>'
       ).join('')+
       '</div>'+
       '<div id="cargoSelectedMsg" class="hidden" style="margin-top:14px;padding:12px;border-radius:12px;background:#eef8f2;border:1px solid #cdebd9"></div>'+
     '</div>';
 
+    const filter=document.createElement('input');
+    filter.placeholder='Pesquisar cargo, área ou especialidade';
+    filter.style.cssText='width:100%;padding:12px;border:1px solid #abc;border-radius:10px';
+    qs('#cargoChoices').before(filter);
+    filter.oninput=()=>qsa('.cargoChoice').forEach(b=>b.style.display=searchKey(b.textContent).includes(searchKey(filter.value))?'':'none');
+    analyze.disabled=true;
+    selectedCargoSection=null;
   qsa('.cargoChoice').forEach(btn=>btn.addEventListener('click',()=>{
     qsa('.cargoChoice').forEach(x=>{
       x.style.background='#eef4ff';
@@ -1293,9 +1307,13 @@ function showCargoStep(sections,pages){
 
     const msg=qs('#cargoSelectedMsg');
     msg.classList.remove('hidden');
-    msg.innerHTML='<b>Cargo selecionado:</b> '+esc(selectedCargoSection.cargo)+
-      '<div class="muted" style="margin-top:4px">'+(saved?'Progresso salvo encontrado. Ao analisar, vamos recuperar suas estatísticas.':'Agora o botão “Analisar edital” foi liberado.')+'</div>';
-
+    msg.innerHTML='<strong>Confira o programa antes de gerar o plano</strong><p>Edite o cargo e as disciplinas. Use uma linha por disciplina no formato grupo | disciplina | conteúdo. Confira se os conhecimentos gerais e específicos correspondem à sua área.</p><input aria-label="Nome do cargo" id="role26" style="width:100%;padding:10px"><textarea id="outline26" aria-label="Disciplinas e assuntos" rows="12" style="width:100%;padding:12px;line-height:1.5;margin:12px 0"></textarea><details><summary>Ver texto extraído</summary><pre style="white-space:pre-wrap;max-height:300px;overflow:auto"></pre></details><p id="saved26"></p><button class="btn" id="go26">Confirmar e analisar</button>';
+    qs('#role26').value=selectedCargoSection.cargo;
+    qs('#outline26').value=outline(selectedCargoSection);
+    qs('#saved26').textContent=saved?'Já existe progresso para este cargo. A análise vai recuperá-lo sem substituir os dados.':'';
+    msg.querySelector('pre').textContent=selectedCargoSection.body;
+    qs('#go26').onclick=runAnalysis;
+    msg.scrollIntoView({block:'nearest'});
     analyze.disabled=false;
     analyze.textContent='Analisar edital';
   }));
@@ -1306,7 +1324,7 @@ function chooseCargoUI(sections,pages){
 }
 
 function applyCargo(section,pages){
-  topics=parseDisciplineTopics(section.body,section.cargo);
+  topics=section.rows||parseDisciplineTopics(section.body,section.cargo);
   render();
   qs('#emptyState').classList.add('hidden');
   qs('#loadedState').classList.remove('hidden');
@@ -1331,8 +1349,7 @@ function applyCargo(section,pages){
     '</div>';
   qs('#seeVertical').onclick=()=>{setView('inicio');qs('.tab[data-tab="vertical"]')?.click()};
   qs('#changeCargo').onclick=()=>chooseCargoUI(pendingAnalysis.sections,pendingAnalysis.pages);
-  setView('inicio');
-  qs('.tab[data-tab="vertical"]')?.click();
+  setView('estudar');
 }
 
 async function runAnalysis(){
@@ -1343,6 +1360,18 @@ async function runAnalysis(){
     return;
   }
 
+  if(qs('#role26')){
+    const cargo=qs('#role26').value.trim(),rows=[];
+    for(const row of qs('#outline26').value.split('\n').filter(x=>x.trim())){
+      const [kind,area,...rest]=row.split('|').map(x=>x.trim());
+      const body=rest.join('|').trim();
+      if(!kind||!area||!body)return alert('Confira a linha: '+row.slice(0,90));
+      const parts=body.split(/(?<=\.)\s+(?=[A-ZÀ-Ý])|;\s+(?=[A-ZÀ-Ý])/);
+      for(const content of parts)rows.push({id:rows.length+1,sourceOrder:rows.length+1,itemNumber:'',knowledge:kind,area,content,status:'A Estudar',q:0,c:0,e:0,note:''});
+    }
+    if(cargo.length<3||!rows.length)return alert('Informe o cargo e o conteúdo.');
+    selectedCargoSection={...selectedCargoSection,cargo,rows};
+  }
   running=true;
   analyze.disabled=true;
   analyze.textContent='Analisando...';
@@ -1363,7 +1392,7 @@ async function runAnalysis(){
       const box=qs('#analysis');
       box.innerHTML='<h3>Progresso recuperado</h3><p>Este edital já estava salvo. Suas questões, status e anotações foram restaurados.</p>';
     }else{
-      topics=parseDisciplineTopics(selectedCargoSection.body,selectedCargoSection.cargo);
+
       applyCargo(selectedCargoSection,pendingAnalysis?.pages||0);
     }
   }catch(e){

@@ -73,6 +73,41 @@
 </style>
 <link rel="stylesheet" href="./altitude-theme.css?v=1">
 <link rel="stylesheet" href="./study-v25.css?v=25.2">
+<style>
+#appShell{font-family:Inter,"Segoe UI",system-ui,sans-serif;background:#f3f6fa;color:#122b46}
+#appShell .side{background:#0b2039;padding:24px 17px;overflow-y:auto}
+.side .brandLogo{margin:0 8px 28px;max-width:85%}
+.side .nav{gap:5px}
+.side .nav button{border-radius:10px;font-weight:550;font-size:14px;color:#ccdaec;display:flex;align-items:center;gap:13px;padding:13px 14px}
+.side .nav button.active,.side .nav button:hover{color:#71efdf;background:#153a51}
+.side .nav button[data-view=estudar]{display:none}
+.side .nav button[data-view=plano]{margin-top:15px}
+#appShell .top{background:white;color:#23415c;border-bottom:1px solid #dbe5ef;padding:13px 4%;gap:12px}
+.top .search,.top .userChip,.top .authBtn,.top .hamb{background:#f2f6fa;color:#162f4c;border:1px solid #dfe8ef}
+.top .search::placeholder,.top .userChip small{color:#50657c}
+.top .search:disabled{display:none}
+.topright{margin-left:auto}
+#syncState{font-size:13px;color:#067664}
+#appShell .content{width:100%;max-width:1440px;margin:auto;padding:clamp(16px,3vw,48px) 4%}
+#view-inicio:has(#emptyState:not(.hidden))>.row{display:none}
+.evWelcome{padding:clamp(26px,4vw,60px);border-radius:24px;background:radial-gradient(ellipse at 98% 100%,#126e80,transparent 60%),linear-gradient(110deg,#0c213d,#123b60);display:flex;align-items:center;justify-content:space-between;color:white;gap:20px}
+.evWelcome svg{width:34%;max-width:340px;flex-shrink:0}
+.evWelcome small,.evSteps small{font-size:12px;letter-spacing:2px;font-weight:750;color:#71efdf}
+#emptyState h1{color:white;font-size:clamp(32px,3.6vw,56px);line-height:1.08;letter-spacing:-.045em;margin:18px 0}
+.evWelcome p{max-width:460px;color:#d4e4f2;font-size:16px;line-height:1.6}
+.evActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.evActions button{cursor:pointer;padding:14px 18px;border-radius:11px;color:#092740;background:#63e8da;border:1px solid transparent;font-weight:700;font-size:15px}
+.evActions button+button{color:white;background:transparent;border-color:#7493ab}
+.evActions button:hover{box-shadow:0 0 0 3px #ffffff55}
+#emptyState h2{margin:32px 0 16px;font-size:21px}
+.evSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.evSteps article{border:1px solid #dce6ef;border-radius:17px;background:white;padding:24px}
+.evSteps small{color:#087676;background:#def7f5;padding:6px 10px;border-radius:8px}
+.evSteps h3{margin:22px 0 8px;font-size:17px}
+.evSteps p{color:#54687c;line-height:1.6;margin:0;font-size:15px}
+@media(max-width:1050px){.evSteps{grid-template-columns:1fr}.evSteps article{padding:21px}.evSteps h3{display:inline;margin-left:10px}.evSteps p{margin-top:12px}}
+@media(max-width:700px){.evWelcome svg,#syncState,.top .userChip small{display:none}.evActions button{width:100%}.evSteps h3{display:block;margin:18px 0 0}.top .search{min-width:0}.top .userChip b{max-width:85px;overflow:hidden;display:block;text-overflow:ellipsis}}
+</style>
 </head>
 <body>
 <section id="landingGate" class="landingGate">
@@ -140,17 +175,16 @@
 <aside class="side">
   <img src="./logo-light.svg?v=15" class="brandLogo" alt="Edital Vertical">
   <nav class="nav">
-    <button class="active" data-view="inicio">⌂ Início</button>
-    <button data-view="editais">▣ Meus Editais</button>
-    <button data-view="novo">＋ Novo Edital</button>
-    <button data-view="plano">✓ Plano de Estudos</button>
-    <button data-view="questoes">◫ Questões</button>
-    <button data-view="revisoes">↻ Revisões</button>
-    <button data-view="desempenho">↗ Desempenho</button>
-    <button data-view="cronograma">▤ Cronograma</button>
-    <button data-view="monitor">♢ Monitor de Editais</button>
+    <button class="active" data-view="inicio"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Início</button>
+    <button data-view="editais"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 6h8l2 2h10v12H2Z"/></svg>Meus Editais</button>
+    <button data-view="novo"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4v16M4 12h16"/></svg>Novo Edital</button>
+    <button data-view="plano"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 5h16v16H4ZM8 3v5m8-5v5M4 11h16"/></svg>Plano de Estudos</button>
+    <button data-view="questoes"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 4h16v13H9l-5 4ZM9 9a3 3 0 1 1 4 3v1m0 2v.2"/></svg>Questões</button>
+    <button data-view="revisoes"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6M12 8v5l3 2"/></svg>Revisões</button>
+    <button data-view="desempenho"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Desempenho</button>
+    <button data-view="monitor"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4ZM10 20h4"/></svg>Monitor de Editais</button>
   </nav>
-  <div class="sideFoot">Nenhum edital pré-carregado.<div class="build">Versão 26 · 28/12/2026</div></div>
+  <div class="sideFoot">ALTITUDE<div class="build">Versão 26 · 28/12/2026</div></div>
 </aside>
 <main class="main">
 <header class="top">
@@ -164,9 +198,27 @@
 </header>
 <div class="content">
 <section id="view-inicio" class="view active">
-  <div class="row"><div><h1 style="margin:0">Edital Vertical</h1><p class="muted">Envie um edital real para começar a verticalização.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="clearEdital" class="btn secondary hidden">Limpar edital</button><button class="btn" data-view="novo">Carregar PDF</button></div></div>
-  <div id="cloudInfo" class="cloudNotice">Se entrar com Google, seus editais, questões e evolução poderão ficar vinculados à sua conta. Enquanto o banco não estiver conectado, o site salva neste dispositivo.</div>
-  <div id="emptyState" class="card emptyHero" style="margin-top:16px"><img src="./icon.svg?v=15" alt=""><h2>Nenhum edital carregado</h2><p class="muted">O painel começa vazio. Depois do PDF, os dados encontrados aparecem aqui.</p><button class="btn" data-view="novo">Selecionar edital em PDF</button></div>
+  <div class="row"><div><h1 style="margin:0">Edital Vertical</h1><p class="muted">Consulte os tópicos e acompanhe o progresso por disciplina.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="clearEdital" class="btn secondary hidden">Limpar edital</button><button class="btn" data-view="novo">Carregar PDF</button></div></div>
+  <div id="emptyState">
+    <div class="evWelcome">
+      <div><small>ALTITUDE &nbsp; / &nbsp; CONCURSOS</small>
+      <h1>Seu plano começa<br>pelo edital.</h1>
+      <p>Escolha o cargo e confira as disciplinas antes de montar sua rotina de estudos.</p>
+      <div class="evActions"><button data-view="novo">Importar edital em PDF <span aria-hidden="true">↑</span></button><button data-view="editais">Meus editais →</button></div></div>
+      <svg aria-hidden="true" viewBox="0 0 320 250" fill="none">
+        <g stroke="#75ddec" opacity=".3"><circle cx="157" cy="126" r="114"/><circle cx="157" cy="126" r="92"/><path d="M12 126h293M157 0v250" stroke-dasharray="4 6"/></g>
+        <g transform="rotate(10 156 125)"><rect x="97" y="32" width="139" height="181" rx="13" fill="#3897b0"/></g>
+        <g transform="rotate(-7 152 125)"><rect x="78" y="29" width="142" height="182" rx="13" fill="#f3fbff"/><path d="M99 55h63" stroke="#123654" stroke-width="9" stroke-linecap="round"/><path d="M99 72h95M130 105h61M130 136h61M130 167h40" stroke="#aac6d9" stroke-width="6" stroke-linecap="round"/><path d="m98 103 6 6 11-13m-17 38 6 6 11-13" stroke="#008c98" stroke-width="5" stroke-linecap="round"/><rect x="99" y="159" width="14" height="14" rx="4" stroke="#aac6d9" stroke-width="3"/></g>
+        <rect x="182" y="148" width="96" height="70" rx="14" fill="#56eddb"/><path d="m199 198 21-21 14 10 25-24m-16 0h16v16" stroke="#103550" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2>Como funciona</h2>
+    <div class="evSteps">
+      <article><small>01</small><h3>Confira o conteúdo</h3><p>Selecione sua especialidade e revise os assuntos do edital.</p></article>
+      <article><small>02</small><h3>Avalie o que já sabe</h3><p>Indique seu nível por disciplina e responda às questões disponíveis.</p></article>
+      <article><small>03</small><h3>Acompanhe sua evolução</h3><p>Veja seus acertos por matéria e consulte as próximas revisões.</p></article>
+    </div>
+  </div>
   <div id="loadedState" class="hidden">
     <div class="card" style="margin-top:16px"><div class="row"><div><span class="muted">Edital carregado</span><h2 id="loadedFileName" style="margin:4px 0 0">—</h2><div id="loadedMeta" class="muted" style="margin-top:6px">—</div></div><span class="status green">PDF analisado</span></div></div>
     <section class="kpis"><div class="card kpi"><span class="muted">Tópicos detectados</span><strong id="kTopics">0</strong></div><div class="card kpi"><span class="muted">Estudados</span><strong id="kStudied">0</strong></div><div class="card kpi"><span class="muted">Questões registradas</span><strong id="kQuestions">0</strong></div><div class="card kpi"><span class="muted">Desempenho</span><strong id="kPerf">—</strong></div></section>
@@ -257,6 +309,7 @@ function setView(v){
   const studyRoutes={plano:'plano',cronograma:'plano',questoes:'questoes',revisoes:'revisoes',desempenho:'evolucao'};
   if(studyRoutes[v] && studyV25){
     studyV25.openTab(studyRoutes[v]);
+    qsa('.side [data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
     return;
   }
   qsa('.view').forEach(x=>x.classList.remove('active'));

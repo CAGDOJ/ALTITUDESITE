@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#071a2f">
 <title>Edital Vertical</title>
 <meta name="description" content="Verticalização automática de editais em PDF.">
-<link rel="icon" href="./icon.svg?v=15" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icon.svg?v=15">
+<link rel="icon" type="image/png" href="/assets/img/favicon-cloud.png?v=14">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=14">
 <link rel="manifest" href="./manifest.webmanifest?v=3">
 <style>
 :root{--navy:#071a2f;--navy2:#0d2746;--blue:#1269d8;--cyan:#21c7ff;--bg:#f4f7fb;--card:#fff;--text:#15243a;--muted:#6d7a8e;--line:#dfe6ef;--green:#16a36a;--red:#e14f61;--yellow:#f3ad2b;--shadow:0 14px 34px rgba(13,39,70,.08)}
@@ -159,12 +159,28 @@
 #form-cadastro button:disabled{opacity:.6}
 #landingGate:has(.enroll) .landingWrap{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);max-width:1190px;gap:32px}
 @media(min-width:901px){#form-cadastro.active{grid-template-columns:repeat(2,minmax(0,1fr))}#form-cadastro>:is(.terms,.registration-recovery-box,.form-msg,.authPrimary,:first-child){grid-column:1/-1}}
+</style><style>
+#userChip{position:relative;font-family:Inter,"Segoe UI",sans-serif}
+#userChip summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:4px 10px 4px 4px;color:#f3fbff;border-radius:28px;list-style:none}
+#userChip summary::-webkit-details-marker{display:none}
+#userChip summary:hover,#userChip[open] summary{background:#143651}
+#userChip summary svg{color:#a3c5dc}
+#userChip[open] summary svg{transform:rotate(180deg)}
+#evAvatar{display:grid;place-items:center;border-radius:50%;width:37px;height:37px;background:linear-gradient(135deg,#83f5db,#48b8ef);color:#052640;font-size:14px;font-weight:750}
+#userName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:155px;font-size:14px;font-weight:600}
+.evPopover{position:absolute;right:0;top:calc(100% + 10px);width:min(295px,90vw);padding:18px;border-radius:18px;background:#102b45;border:1px solid #2b5069;box-shadow:0 18px 44px #010e2038;display:grid;gap:6px;overflow-wrap:anywhere;color:white}
+#userEmail{color:#bad1e2;font-size:13px}
+.evPopover #syncState{display:flex;align-items:center;gap:7px;font-size:12px;margin:6px 0}
+.evPopover #syncState:before{content:"";background:#59dfc9;width:7px;height:7px;border-radius:50%}
+#logoutBtn{display:flex;gap:9px;align-items:center;padding:13px 2px 0;background:none;color:#f0f7ff;font-size:14px;border:0;border-top:1px solid #31516a;cursor:pointer}
+#logoutBtn:hover{color:#7ce9ed}
+@media(max-width:640px){#userName{display:none}#userChip summary{padding:2px;gap:4px}}
 </style></head>
 <body>
 <section id="landingGate" class="landingGate">
   <div class="landingWrap">
     <div class="landingHero">
-      <img src="./marca26.svg" class="landingLogo" alt="Edital Vertical">
+      <img src="./marca-nuvem.svg" class="landingLogo" alt="Edital Vertical">
 
       <div class="eyebrow">ALTITUDE &nbsp; / &nbsp; CONCURSOS</div>
       <h1>Do edital ao<br><span>plano de estudos.</span></h1>
@@ -308,7 +324,7 @@
 <div id="shade" class="shade"></div>
 <div class="app authLocked" id="appShell">
 <aside class="side">
-  <img src="./marca26.svg" class="brandLogo" alt="Edital Vertical">
+  <img src="./marca-nuvem.svg" class="brandLogo" alt="Edital Vertical">
   <nav class="nav">
     <button class="active" data-view="inicio"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Início</button>
     <button data-view="editais"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 6h8l2 2h10v12H2Z"/></svg>Meus Editais</button>
@@ -324,11 +340,14 @@
 <main class="main">
 <header class="top">
   <button id="hamb" class="hamb" aria-label="Abrir menu">☰</button>
-  <img src="./icon.svg?v=15" class="mobileLogo" alt="">
+  <img src="./simbolo-nuvem.svg" class="mobileLogo" alt="">
   <input id="globalSearch" class="search" placeholder="Buscar no edital carregado..." disabled>
   <div class="topright">
-      <span id="syncState">Conta</span>
-      <div id="userChip" class="userChip hidden"><img id="userPhoto" alt=""><div><b id="userName"></b><small id="userEmail"></small></div><button id="logoutBtn" class="authBtn" style="padding:6px 8px">Sair</button></div>
+      <details id="userChip" class="hidden">
+        <summary aria-label="Menu da conta"><span id="evAvatar" aria-hidden="true"></span><span id="userName"></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></summary>
+        <div class="evPopover"><b id="evFullName"></b><span id="userEmail"></span><span id="syncState">Conta</span>
+        <button id="logoutBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg>Sair da conta</button></div>
+      </details>
     </div>
 </header>
 <div class="content">
@@ -692,6 +711,15 @@ qs('#newForm').onsubmit=async e=>{
   }catch{showAuthMessage('Não foi possível alterar a senha. Verifique se o link ainda é válido ou escolha outra senha.',true)}
   finally{btn.disabled=false}
 };
+function showIdentity(meta,email){
+  const full=[meta.nome,meta.full_name,meta.name].find(v=>typeof v==='string'&&v.trim())?.trim()||'';
+  const words=full.split(/\s+/);
+  qs('#userName').textContent=full?words[0][0].toLocaleUpperCase('pt-BR')+words[0].slice(1).toLocaleLowerCase('pt-BR'):'Minha conta';
+  qs('#evFullName').textContent=full||'Minha conta';
+  qs('#evAvatar').textContent=(full?words[0][0]+(words.length>1?words.at(-1)[0]:''):(email||'A')[0]).toLocaleUpperCase('pt-BR');
+}
+document.addEventListener('click',e=>{if(!qs('#userChip').contains(e.target))qs('#userChip').open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qs('#userChip').open){qs('#userChip').open=false;qs('#userChip summary').focus()}});
 function updateAuthUI(){
   const chip=qs('#userChip');
   const gate=qs('#landingGate');
@@ -702,14 +730,24 @@ function updateAuthUI(){
     app?.classList.remove('authLocked');
     chip?.classList.remove('hidden');
     const meta=currentUser.user_metadata||{};
-    qs('#userName').textContent=meta.full_name||meta.name||'Usuário';
-    qs('#userEmail').textContent=currentUser.email||'';
-    qs('#userPhoto').src=meta.avatar_url||'./icon.svg?v=15';
+    const email=currentUser.email||'';
+    qs('#userEmail').textContent=email;
+    showIdentity(meta,email);
+    if(!meta.nome&&!meta.full_name&&!meta.name&&email){
+      setTimeout(async()=>{
+        try{
+          const {data}=await altitudeAuth.auth.getSession();
+          const portal=data.session?.user;
+          if(currentUser?.email===email&&portal?.email?.toLowerCase()===email.toLowerCase())
+            showIdentity(portal.user_metadata||{},email);
+        }catch{}
+      },0);
+    }
     qs('#syncState').textContent='Conta conectada';
   }else{
     gate?.classList.remove('hidden');
     app?.classList.add('authLocked');
-    chip?.classList.add('hidden');
+    chip.open=false;chip.classList.add('hidden');qs('#userEmail').textContent='';qs('#evFullName').textContent='';
     qs('#syncState').textContent='Conta';
   }
 }
@@ -2110,7 +2148,7 @@ function render(){
 qs('#globalSearch')?.addEventListener('input',e=>{if(!topics.length)return;qs('#filter').value=e.target.value;render();qs('.tab[data-tab="vertical"]')?.click()});
 
 async function logoPngBase64(){
-  const svg=await fetch('./marca26.svg').then(r=>{
+  const svg=await fetch('./marca-nuvem.svg').then(r=>{
     if(!r.ok) throw new Error('Logo não encontrada');
     return r.text();
   });

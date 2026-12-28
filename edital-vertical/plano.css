@@ -1,0 +1,45 @@
+#view-estudar{max-width:1130px;margin:auto;--ink:#112c48;--teal:#006d70}
+#view-estudar .v25-study{grid-template-columns:minmax(0,1fr);gap:20px;color:var(--ink);font:15px/1.45 Inter,"Segoe UI",sans-serif}
+#view-estudar .v25-study *{min-width:0;overflow-wrap:anywhere}
+.evHead,.evPeriod,.evRow,.evLink,.evBar>div,.evMeter{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.evHead h1{margin:4px 0 0;letter-spacing:-1.2px;font-size:clamp(26px,3vw,35px);line-height:1.15}
+.evHead small,.evFocus small,.evConfig small{font-size:11px;letter-spacing:1.8px;font-weight:800;color:var(--teal)}
+.evHead span{font-size:13px;color:#50647d;text-align:right;max-width:46%;text-transform:none}
+.evPeriod{color:#455f78;font-size:14px;flex-wrap:wrap}
+.evPeriod button,.evLink,.evRow{cursor:pointer;background:none;border:0;color:var(--teal);font-weight:650;padding:0}
+.evGrid{display:grid;grid-template-columns:1.14fr 1fr;gap:18px}
+.evBox,.evFocus,#view-estudar .v25-panel{border-radius:21px;padding:clamp(19px,2.4vw,32px);background:white;border:1px solid #dfe8f1;box-shadow:0 5px 15px #294b7205}
+.evBox h2,.evFocus h2{font-size:19px;line-height:1.2;letter-spacing:-.45px;margin:0 0 18px}
+.evFocus{background:radial-gradient(ellipse at 110% 5%,#126477,transparent 64%),linear-gradient(120deg,#071d37,#0f365a);color:white;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:flex-start;flex-direction:column}
+.evFocus:after{content:"";position:absolute;z-index:-1;right:-105px;top:-103px;width:210px;height:210px;border-radius:50%;box-shadow:0 0 0 1px #77fffa3d,0 0 0 22px #80fcff0d,0 0 0 44px #80fcff0d,0 0 0 66px #80fcff0d}
+.evFocus h2{font-size:clamp(23px,2.5vw,32px);letter-spacing:-.8px;margin:18px 0 6px;color:white}
+.evFocus small{color:#65f1df}
+.evFocus p{margin:0 0 24px;color:#d7e9f6}
+.evPrimary{border:none;border-radius:12px;padding:14px 20px;font-size:15px;font-weight:750;color:#06233b;background:#51eee0;cursor:pointer;margin-top:auto}
+.evPrimary:hover{background:#87fff4}
+.evScore{display:flex;flex-direction:column}
+.evScore .evLink{margin-top:auto}
+.evMeter{justify-content:flex-start;gap:20px;margin:0 0 22px}
+.evMeter p{margin:4px 0;font-size:14px;color:#576c84}
+.evMeter small,.evBar small,.evMore small{color:#59718c}
+.evRing{width:98px;aspect-ratio:1;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#00a89e var(--value),#e6eef6 0)}
+.evRing b{font-size:21px;display:grid;place-items:center;border-radius:50%;background:white;width:82%;height:82%;letter-spacing:-.75px}
+.evRow{display:grid;grid-template-columns:48px 1fr auto;text-align:left;width:100%;padding:14px 0;border-top:1px solid #e5edf3;font-size:14px;color:var(--ink)}
+.evRow time{color:var(--teal);font-size:13px}
+.evRow span{color:#576b80;white-space:nowrap;font-size:13px}
+.evBar{margin:16px 0;font-size:14px}
+.evBar b{white-space:nowrap;font-size:13px;color:var(--teal)}
+.evBar progress{width:100%;display:block;appearance:none;height:7px;border:0;border-radius:10px;overflow:hidden;background:#e4edf4;margin:8px 0}
+.evBar progress::-webkit-progress-bar{background:#e4edf4}
+.evBar progress::-webkit-progress-value{background:#00a79d;border-radius:10px}
+.evBar progress::-moz-progress-bar{background:#00a79d}
+.evTools,.evInputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(178px,100%),1fr));gap:18px}
+.evTools .evLink,.evBack .evLink{background:#eff7fa;padding:13px;border-radius:10px;text-align:left}
+.evLink:hover,.evRow:hover{color:#0254a0;background:#e7f4f9}
+.evMore summary{cursor:pointer;font-weight:600;color:#455f78;margin-bottom:12px}
+.evConfig h2{font-size:clamp(21px,2.5vw,30px);margin:12px 0 26px}
+.evConfig label{font-size:14px;font-weight:600}
+.evConfig select{display:block;margin-top:7px;min-height:46px}
+#evForecast{color:#385875;margin:24px 0}
+#view-estudar .v25-question input[type=radio]{width:auto}
+@media(max-width:760px){.evGrid{grid-template-columns:minmax(0,1fr)}.evHead{align-items:flex-start;flex-direction:column}.evHead span{text-align:left;max-width:100%}.evRing{width:80px}.evRing b{font-size:17px}.evMeter{gap:12px}.evRow{grid-template-columns:42px 1fr auto;gap:6px}.evFocus h2{margin-top:13px}.evPrimary{width:100%}}

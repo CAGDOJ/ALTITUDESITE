@@ -1,3 +1,43 @@
+function areaPrograms(lines){
+ const header=/^PERITO OFICIAL\s*[–—-]\s*ÁREA (\d+)\s*:\s*(.+)$/i;
+ const base=lines.findIndex(x=>/^CONHECIMENTOS GERAIS PARA OS CARGOS DE PERITO OFICIAL/i.test(x.s));
+ const spec=lines.findIndex((x,i)=>i>base&&/^CONHECIMENTOS ESPECÍFICOS PARA OS CARGOS DE PERITO OFICIAL/i.test(x.s));
+ if(base<0||spec<=base)return [];
+ const names=new Map(),rows=[];
+ for(let i=0;i<base;i++){
+   const m=lines[i].s.match(/^CARGO (\d+): (PERITO OFICIAL DE POLÍCIA CIVIL [–—-] ÁREA (\d+) \(.+)/i);
+   if(!m)continue;
+   let label=m[2];
+   while(!label.endsWith(')')&&i+1<base&&label.length<400)label+=' '+lines[++i].s;
+   names.set(m[3],{number:m[1],cargo:'Cargo '+m[1]+' · '+label});
+ }
+ const general=lines.slice(base+1,spec).map(x=>x.s).join('\n');
+ let current;
+ for(let i=spec+1;i<lines.length;i++){
+   const {s,page}=lines[i],m=s.match(header);
+   if(/^ANEXO\b/.test(s)||/^Secretário de Estado/i.test(lines[i+1]?.s||''))break;
+   if(m){
+     let title=m[2];
+     while(i+1<lines.length&&/^[A-ZÀ-Ý ,/()-]+$/.test(lines[i+1].s))title+=' '+lines[++i].s;
+     current={...names.get(m[1]),areaId:m[1],title,page,parts:[]};
+     if(!current.cargo)current.cargo='Perito Oficial – Área '+m[1]+': '+title;
+     rows.push(current);
+   }else if(current&&!/^\d+$/.test(s))current.parts.push(s);
+ }
+ return rows.map(r=>{
+   const text=r.parts.join('\n');
+   const groups=[];
+   for(const [kind,body] of [['GERAIS',general],['ESPECÍFICOS',text]]){
+     let entry;
+     for(const line of body.split('\n')){
+       const h=line.match(/^([A-ZÀ-Ý ,/-]{4,}?)\s*:\s*(?=1\s)/);
+       if(h||!entry){entry={kind,area:h?h[1].trim():r.title,content:''};groups.push(entry)}
+       entry.content+=' '+line.slice(h?.[0].length||0);
+     }
+   }
+   return {...r,body:general+'\n'+text,groups};
+ });
+}
 const role=/^(?:\d+(?:\.\d+)*\.?\s+)?(?:cargo\s*(?:n[º°.]?\s*)?)?(\d{1,3})\s*[:–—-]\s*((?:perito|analista|técnico|auditor|agente|assistente|delegado|engenheiro|professor|especialista|médico)\b.*)/i;
 const common=/^(?:\d+(?:\.\d+)*\.?\s+)?conhecimentos (?:gerais|básicos)\b/i;
 const specific=/^(?:\d+(?:\.\d+)*\.?\s+)?conhecimentos específicos\s*:?$/i;
@@ -11,6 +51,7 @@ export function readRoles(raw){
    if(/^\d{1,3}$/.test(s)){lines.push({s,page});continue}
    if(s&&!/^\d+$/.test(s))lines.push({s,page});
  }
+ const programs=areaPrograms(lines);if(programs.length)return programs;
  let start=lines.findIndex(x=>/^(?:\d+(?:\.\d+)*\.? )?(?:conteúdo programático|dos objetos de avaliação|programa das provas)$/i.test(x.s));
  if(start>=0)lines=lines.slice(start+1);
  let generals=[],roles=new Map(),active=null;
@@ -50,6 +91,7 @@ export function readRoles(raw){
  });
 }
 export function outline(section){
+ if(section.groups)return section.groups.map(x=>[x.kind,x.area,x.content.trim()].join(" | ")).join("\n");
  const out=[];
  for(const b of section.blocks||[{text:section.body,kind:'OBJETIVA'}]){
    let current;

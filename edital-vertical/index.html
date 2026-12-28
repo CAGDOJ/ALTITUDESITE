@@ -108,33 +108,76 @@
 @media(max-width:1050px){.evSteps{grid-template-columns:1fr}.evSteps article{padding:21px}.evSteps h3{display:inline;margin-left:10px}.evSteps p{margin-top:12px}}
 @media(max-width:700px){.evWelcome svg,#syncState,.top .userChip small{display:none}.evActions button{width:100%}.evSteps h3{display:block;margin:18px 0 0}.top .search{min-width:0}.top .userChip b{max-width:85px;overflow:hidden;display:block;text-overflow:ellipsis}}
 </style>
-</head>
+<style>
+#landingGate{background:radial-gradient(ellipse at 16% 90%,#06435b,transparent 50%),radial-gradient(ellipse at 88% 12%,#132f61,transparent 45%),#050f20!important;position:relative;isolation:isolate}
+#landingGate:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#56d9ff0d 1px,transparent 1px),linear-gradient(90deg,#56d9ff0d 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(130deg,black,transparent)}
+#landingGate .landingLogo{width:min(290px,80%);margin-bottom:36px}
+#landingGate .landingHero h1{font-size:clamp(34px,4.6vw,66px);line-height:1.08;color:white!important}
+.landingHero h1 span{background:linear-gradient(90deg,#59f3d4,#62b9ff);background-clip:text;color:transparent}
+#landingGate .landingLead{color:#cbdaef!important}
+#landingGate .eyebrow{color:#73f5e0!important;background:#113448!important;border:1px solid #2c6277}
+#landingGate .authPanel{border-radius:26px;padding:clamp(20px,3vw,36px);background:#fbfdff!important;box-shadow:0 0 0 7px #7bdeff10,0 30px 80px #010b2080}
+#landingGate .authPrimary,#view-novo .btn:not(.secondary){background:linear-gradient(110deg,#07598a,#00797e)!important;color:#fff!important;min-height:48px}
+#landingGate .googleLogin{display:flex!important;justify-content:center;align-items:center;gap:10px;min-height:48px;border:1px solid #bbcada}
+#landingGate .authHead p{color:#4a6076}
+#appShell header.top{background:#081e36!important;color:#e6f6ff!important;border:0}
+#appShell .top :is(.userChip,.authBtn,.hamb,.search){background:#123552!important;color:white!important;border-color:#39627a!important}
+#appShell .top :is(.userChip small,#syncState){color:#a2f6e9!important}
+#appShell .top .search::placeholder{color:#cee1ed}
+#view-novo{max-width:1080px;margin:auto}
+#view-novo .upload{background:radial-gradient(ellipse at top right,#115573,transparent 65%),#081f39!important;border:1px solid #3286a6!important;border-radius:20px;padding:32px 18px;color:white!important;cursor:pointer;text-align:center}
+#view-novo .upload:hover,#view-novo .upload.drag{outline:3px solid #43dcd3}
+#view-novo .upload b{display:block;font-size:clamp(20px,3vw,28px);margin:10px auto}
+#view-novo .upload span{color:#beebf9}
+#view-novo .upload svg{color:#65efd8}
+#view-novo #fileInfo{overflow-wrap:anywhere;padding:14px;background:#e0f3f6;color:#103654}
+#view-novo #analysis{padding:0;background:transparent;box-shadow:none;border:none}
+#analysis>.card{border:none!important;padding:clamp(15px,2.5vw,30px);border-radius:20px}
+#cargoChoices{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+#view-novo .cargoChoice{white-space:normal;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:9px;line-height:1.4;background:#f5f9fc!important;color:#123450!important;border:1px solid #d1e1eb!important;border-radius:15px;font-weight:650}
+#view-novo .cargoChoice:hover,#view-novo .cargoChoice[aria-pressed=true]{background:#0c304e!important;color:white!important;border-color:#12adbf!important}
+.cargoChoice small{font-size:12px;letter-spacing:.05em;color:#00707c}
+.cargoChoice:hover small,.cargoChoice[aria-pressed=true] small{color:#6ff2dc}
+#cargoSelectedMsg{scroll-margin-top:95px;background:#edf7fa!important;overflow-wrap:anywhere}
+#cargoSelectedMsg summary{padding:12px 0;cursor:pointer;font-weight:650}
+#cargoSelectedMsg textarea{font:15px/1.55 inherit}
+#cargoSelectedMsg input,#cargoSelectedMsg textarea{border-radius:10px;border:1px solid #b9cddd}
+#go26{margin-top:14px}
+@media(max-width:900px){#landingGate .landingWrap{display:flex;flex-direction:column;gap:22px;max-width:480px}#landingGate .landingHero{order:0;width:100%}#landingGate .authPanel{order:1;width:100%}#landingGate .landingLogo{width:205px;margin:0 auto 12px}#landingGate .landingHero h1{font-size:28px;text-align:center}#landingGate :is(.landingLead,.eyebrow,.evOrbit){display:none}}
+</style>
+<style>
+#landingGate .recovery :is(.googleLogin,.authDivider){display:none!important}
+#forgotBtn,#cancelReset,#regHelp,.toggle-pass{cursor:pointer;background:none;border:none;color:#075a83;font-size:14px;font-weight:600;padding:10px}
+#forgotBtn,#cancelReset{width:100%;margin-top:6px}
+#form-cadastro .check{display:flex;align-items:flex-start;gap:9px;line-height:1.5}
+#form-cadastro #termos{width:18px;height:18px;flex:none}
+#form-cadastro select{width:100%;border:1px solid #b8cada;border-radius:10px;padding:12px;background:white}
+.password-input-wrap{display:flex;align-items:center}
+.password-input-wrap input,.form-group{min-width:0}
+.feedback:not(.ok),.form-msg.error{color:#ab2640}
+.feedback.ok{color:#067561}
+#form-cadastro button:disabled{opacity:.6}
+#landingGate:has(.enroll) .landingWrap{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);max-width:1190px;gap:32px}
+@media(min-width:901px){#form-cadastro.active{grid-template-columns:repeat(2,minmax(0,1fr))}#form-cadastro>:is(.terms,.registration-recovery-box,.form-msg,.authPrimary,:first-child){grid-column:1/-1}}
+</style></head>
 <body>
 <section id="landingGate" class="landingGate">
   <div class="landingWrap">
     <div class="landingHero">
-      <img src="./logo.svg?v=15" class="landingLogo" alt="Edital Vertical">
+      <img src="./marca26.svg" class="landingLogo" alt="Edital Vertical">
 
-      <div class="eyebrow">ESTUDE O EDITAL COM MAIS CLAREZA</div>
-      <h1>Seu edital organizado.<br>Seu progresso visível.</h1>
-      <p class="landingLead">Envie o PDF, escolha o cargo e transforme o conteúdo programático em um plano de estudo que acompanha sua evolução.</p>
-
-      <div class="steps">
-        <div class="step"><span>1</span><div><b>Envie o edital</b><small>O sistema identifica cargos, matérias e tópicos.</small></div></div>
-        <div class="step"><span>2</span><div><b>Estude e registre</b><small>Marque status, questões, acertos e erros.</small></div></div>
-        <div class="step"><span>3</span><div><b>Acompanhe a evolução</b><small>Veja desempenho, melhorias e pontos fracos.</small></div></div>
-      </div>
-
-      <div class="landingHint">Seus editais e progresso ficam vinculados à sua conta.</div>
+      <div class="eyebrow">ALTITUDE &nbsp; / &nbsp; CONCURSOS</div>
+      <h1>Do edital ao<br><span>plano de estudos.</span></h1>
+      <p class="landingLead">Escolha sua área, descubra quais matérias precisam de atenção e acompanhe sua evolução a cada questão.</p>
+      <svg class="evOrbit" aria-hidden="true" viewBox="0 0 500 100" width="95%" fill="none"><path d="M5 80H495M5 50H495M5 20H495" stroke="#73cdfb" opacity=".22" stroke-dasharray="3 6"/><path d="M5 80Q65 75 98 52T200 53T320 35T460 14" stroke="#43e3da" stroke-width="3"/><circle cx="460" cy="14" r="12" fill="#55ffee" opacity=".2"/><circle cx="460" cy="14" r="5" fill="#83ffee"/></svg>
     </div>
-
     <aside class="authPanel">
       <div class="authHead">
         <h2>Acesse sua conta</h2>
         <p>Continue seus estudos de onde parou.</p>
       </div>
 
-      <button id="googleLoginBtn" style="display:none" class="googleLogin" type="button" aria-disabled="false">
+      <button id="googleLoginBtn" class="googleLogin" type="button" aria-disabled="false">
         <span class="googleMark" aria-hidden="true">
           <svg viewBox="0 0 18 18" width="18" height="18" focusable="false">
             <path fill="#4285F4" d="M17.64 9.205c0-.638-.057-1.252-.164-1.841H9v3.482h4.844a4.14 4.14 0 0 1-1.797 2.716v2.258h2.909c1.702-1.567 2.684-3.875 2.684-6.615z"/>
@@ -146,25 +189,117 @@
         <span>Continuar com Google</span>
       </button>
 
-      <div class="authDivider" style="display:none">ou</div>
+      <div class="authDivider">ou</div>
 
       <div class="authTabs">
         <button id="tabLogin" class="active" type="button">Entrar</button>
         <button id="tabRegister" type="button">Criar conta</button>
       </div>
 
-      <form id="loginForm" class="authForm active">
+      <form id="loginForm" data-mode="login" class="authForm active">
         <div><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="seuemail@gmail.com"></div>
         <div><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Sua senha"></div>
         <button class="authPrimary" type="submit">Entrar</button>
       </form>
 
-<form id="registerForm" class="authForm">
-        <p class="muted" style="font-size:14px;line-height:1.5;margin:0">Seu cadastro é único para o Portal do Aluno e o Edital Vertical. Crie a conta na ALTITUDE e retorne aqui para entrar.</p>
-        <button class="authPrimary" type="submit">Cadastrar na ALTITUDE</button>
-      </form>
+<button id="forgotBtn" type="button">Esqueci minha senha</button>
+<form id="form-cadastro" class="authForm" data-mode="register" novalidate>
+            <div class="form-group">
+                <label for="nome">Nome completo</label>
+                <input id="nome" name="name" type="text" autocomplete="name" placeholder="Digite seu nome completo" required style="text-transform: uppercase;">
+                <small class="feedback" id="fb-nome" aria-live="polite"></small>
+            </div>
 
-      <div style="font-size:12px;margin-top:10px;text-align:center"><a href="/login/" style="color:#1269d8;font-weight:700">Esqueci minha senha da ALTITUDE</a></div>
+            <div class="form-group">
+                <label for="cpf">CPF</label>
+                <input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" required>
+                <small class="feedback" id="fb-cpf" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="nascimento">Data de nascimento</label>
+                <input id="nascimento" name="nascimento" type="date" required>
+                <small class="feedback" id="fb-nascimento" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="seunome@gmail.com" required>
+                <small class="feedback" id="fb-email" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group email-confirm-grid">
+                <label for="confirma-email">Confirme seu e-mail</label>
+                <input id="confirma-email" name="email_confirm" type="email" autocomplete="email" placeholder="Digite o mesmo e-mail novamente" required>
+                <small class="feedback" id="fb-confirma-email" aria-live="polite"></small>
+            </div>
+
+            <div id="cadastroRecoveryBox" class="registration-recovery-box" hidden>
+              <button id="regHelp" type="button">Recuperar minha conta</button></div>
+
+            <div class="form-group has-icon">
+                <label for="senha">Senha</label>
+                <div class="password-input-wrap">
+                    <input id="senha" name="password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+                    <button type="button" class="toggle-pass" data-target="senha" aria-label="Mostrar senha" aria-pressed="false">
+                        Ver
+                    </button>
+                </div>
+                <small class="feedback" id="fb-senha" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group has-icon">
+                <label for="confirma">Confirme a senha</label>
+                <div class="password-input-wrap">
+                    <input id="confirma" name="confirm" type="password" autocomplete="new-password" placeholder="Repita a senha" minlength="8" required>
+                    <button type="button" class="toggle-pass" data-target="confirma" aria-label="Mostrar senha" aria-pressed="false">
+                        Ver
+                    </button>
+                </div>
+                <small class="feedback" id="fb-confirma" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="telefone">Telefone (WhatsApp) — com DDD</label>
+                <input id="telefone" name="tel" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" required>
+                <small class="feedback" id="fb-telefone" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="objetivo">Qual seu objetivo?</label>
+                <select id="objetivo" name="objetivo" required>
+                    <option value="" selected disabled>Selecione…</option>
+                    <option>Certificado para horas complementares</option>
+                    <option>Estudar para concursos</option><option>Aprender um novo tema</option>
+                    <option>Reciclagem profissional</option>
+                </select>
+                <small class="feedback" id="fb-objetivo" aria-live="polite"></small>
+            </div>
+
+            <div class="terms">
+                <label class="check">
+                    <input id="termos" type="checkbox" required>
+                    <span>
+                        Eu li e concordo com os
+                        <a href="/contrato/" target="_blank">Termos de Contrato</a>
+                        e a
+                        <a href="/politicadeprivacidade/" target="_blank">Política de Privacidade</a>.
+                    </span>
+                </label>
+            </div>
+
+            <button id="btn-enviar" class="authPrimary" type="submit" disabled>Criar conta</button>
+
+            
+<div id="form-msg" role="status" hidden></div></form>
+<form id="mailForm" class="authForm" data-mode="forgot">
+<label>E-mail<input id="recoverMail" type="email" required autocomplete="email"></label>
+<button id="mailSubmit" class="authPrimary">Enviar link de recuperação</button>
+<button type="button" id="cancelReset">Voltar para entrar</button></form>
+<form id="newForm" class="authForm" data-mode="reset">
+<label>Nova senha<input id="newPass" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>Confirmar nova senha<input id="repeatPass" type="password" minlength="8" required autocomplete="new-password"></label>
+<button class="authPrimary" id="newSubmit">Salvar senha</button></form>
       <div id="authMessage" class="authMsg" role="status" aria-live="polite"></div>
       <div class="landingFoot">Edital Vertical · seus estudos organizados em um só lugar.</div>
     </aside>
@@ -173,7 +308,7 @@
 <div id="shade" class="shade"></div>
 <div class="app authLocked" id="appShell">
 <aside class="side">
-  <img src="./logo-light.svg?v=15" class="brandLogo" alt="Edital Vertical">
+  <img src="./marca26.svg" class="brandLogo" alt="Edital Vertical">
   <nav class="nav">
     <button class="active" data-view="inicio"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Início</button>
     <button data-view="editais"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 6h8l2 2h10v12H2Z"/></svg>Meus Editais</button>
@@ -184,7 +319,7 @@
     <button data-view="desempenho"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Desempenho</button>
     <button data-view="monitor"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4ZM10 20h4"/></svg>Monitor de Editais</button>
   </nav>
-  <div class="sideFoot">ALTITUDE<div class="build">Versão 25 · 19/11/2026</div></div>
+  <div class="sideFoot">ALTITUDE<div class="build">Versão 26 · 28/12/2026</div></div>
 </aside>
 <main class="main">
 <header class="top">
@@ -230,37 +365,17 @@
 </section>
 
 <section id="view-novo" class="view">
-  <div class="row"><div><h1 style="margin:0">Novo Edital</h1><p class="muted">Siga o fluxo abaixo para verticalizar o edital.</p></div></div>
-
-  <div class="card" style="margin-top:14px">
-    <h3>Fluxo</h3>
-    <div style="display:grid;gap:10px">
-      <div><b>1.</b> Carregar o PDF.</div>
-      <div><b>2.</b> Identificar os cargos.</div>
-      <div><b>3.</b> Escolher o cargo.</div>
-      <div><b>4.</b> Liberar “Analisar edital”.</div>
-      <div><b>5.</b> Gerar a verticalização do cargo escolhido.</div>
-    </div>
+  <h1>Importar edital</h1>
+  <p class="muted">Envie o documento, escolha sua área e confira o programa.</p>
+  <input id="pdf" type="file" accept=".pdf,application/pdf" hidden>
+  <div id="drop" class="upload" tabindex="0" role="button">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5"/></svg>
+    <b>Selecionar PDF</b><span>Ou arraste o edital para esta área</span>
   </div>
-
-  <div class="grid2" style="margin-top:14px">
-    <div class="card">
-      <label for="pdf" style="display:block;font-weight:800;margin-bottom:8px">Arquivo PDF</label>
-      <input id="pdf" type="file" accept=".pdf,application/pdf" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff">
-      <div id="drop" class="upload" tabindex="0" role="button" style="margin-top:12px"><div style="font-size:48px">⇧</div><h2>Arraste o PDF aqui</h2><p class="muted">Ou clique nesta área para abrir o seletor.</p></div>
-      <div id="fileInfo" class="fileBox hidden"></div>
-      <button id="analyze" class="btn" style="width:100%;margin-top:12px" disabled>Escolha o cargo primeiro</button>
-      <p class="muted" style="font-size:12px;margin-bottom:0">Após carregar o PDF, os cargos encontrados aparecerão abaixo. O botão “Analisar edital” só será liberado depois da escolha.</p>
-    </div>
-    <div class="card">
-      <h3>Etapas detectadas</h3>
-      <p class="muted">O sistema deve ler o Anexo I completo e listar todos os cargos com conteúdo programático.</p>
-    </div>
-  </div>
-
-  <div id="analysis" class="card hidden" style="margin-top:14px"></div>
-</section></section>
-
+  <div id="fileInfo" class="fileBox hidden"></div>
+  <button id="analyze" class="hidden" disabled>Escolha o cargo</button>
+  <div id="analysis" class="card hidden" aria-live="polite" style="margin-top:18px"></div>
+</section>
 <section id="view-editais" class="view"><div class="row"><div><h1 style="margin:0">Meus Editais</h1><p class="muted">Seus editais e progressos salvos.</p></div><button class="btn" data-view="novo">+ Adicionar edital</button></div><div id="savedEditals" class="savedGrid" style="margin-top:16px"></div></section>
 <section id="view-plano" class="view"><div class="card emptyHero"><div class="emptyIcon">✓</div><h2>Plano de Estudos</h2><p class="muted">Carregue um edital primeiro.</p><button class="btn" data-view="novo">Carregar edital</button></div></section>
 <section id="view-questoes" class="view"><div class="card emptyHero"><div class="emptyIcon">◫</div><h2>Questões</h2><p class="muted">Sem edital e sem questões registradas.</p></div></section>
@@ -279,7 +394,8 @@
 <nav class="bottom"><button class="active" data-view="inicio">⌂<br>Início</button><button data-view="editais">▣<br>Editais</button><button data-view="novo">＋<br>Novo</button><button data-view="monitor">♢<br>Monitor</button><button data-view="desempenho">↗<br>Desempenho</button></nav>
 
 <script type="module">
-import { setupStudyV25 } from "./study-v25.js?v=25.2";
+import {readRoles,outline,scan} from "./leitura.mjs?v=26.3";
+import { setupStudyV25 } from "./study-v26.js";
 let studyV25=null;
 let topics=[];
 let currentFile=null;
@@ -295,8 +411,13 @@ let supabaseClient=null;
 // com o portal, mas o banco de editais mantém a sua própria sessão isolada.
 const ALTITUDE_URL='https://qwidlndoyhzvsrggwsba.supabase.co';
 const ALTITUDE_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF3aWRsbmRveWh6dnNyZ2d3c2JhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2NDY4MjUsImV4cCI6MjA5MjIyMjgyNX0.CPcmbAC9KXLgdLVoAY_lRqjFyVzLLMiv38vKR2DFJeE';
+let recoveryActive=false;
+const recovering=new URLSearchParams(location.search).has('recuperar');
+recoveryActive=recovering;
+const studyCallback=!recovering&&sessionStorage.getItem('ev_google_study')==='1'&&new URLSearchParams(location.search).has('code');
+sessionStorage.removeItem('ev_google_study');
 const altitudeAuth=window.supabase.createClient(ALTITUDE_URL,ALTITUDE_ANON,{
-  global:{fetch:timedFetch},auth:{storageKey:'altitude-auth-aluno-v17',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}
+  global:{fetch:timedFetch},auth:{storageKey:'altitude-auth-aluno-v17',persistSession:true,autoRefreshToken:true,detectSessionInUrl:!recovering&&!studyCallback,flowType:'pkce'}
 });
 let altitudeSSOPending=null;
 const qs=s=>document.querySelector(s),qsa=s=>[...document.querySelectorAll(s)];
@@ -471,7 +592,7 @@ async function initSupabase(){
     qs('#syncState').textContent='Modo local';
     return;
   }
-  supabaseClient=window.supabase.createClient(cfg.url,cfg.anonKey,{global:{fetch:timedFetch},auth:{detectSessionInUrl:false}});
+  supabaseClient=window.supabase.createClient(cfg.url,cfg.anonKey,{global:{fetch:timedFetch},auth:{detectSessionInUrl:studyCallback,flowType:"pkce"}});
   const {data}=await supabaseClient.auth.getSession();
   applySession(data.session);
   supabaseClient.auth.onAuthStateChange((_event,session)=>{
@@ -480,6 +601,7 @@ async function initSupabase(){
   });
 }
 function applySession(session){
+  if(recoveryActive)return;
   const changed=currentUser?.id!==session?.user?.id;
   currentUser=session?.user||null;
   if(currentUser){
@@ -513,13 +635,63 @@ function showAuthMessage(message,isError=false){
   el.style.color=isError?'#b4233a':'#365a82';
 }
 function setAuthTab(mode){
-  const login=mode==='login';
-  qs('#tabLogin')?.classList.toggle('active',login);
-  qs('#tabRegister')?.classList.toggle('active',!login);
-  qs('#loginForm')?.classList.toggle('active',login);
-  qs('#registerForm')?.classList.toggle('active',!login);
-  qs('#authMessage')?.classList.remove('show');
+  if(mode==='login')recoveryActive=false;
+  const login=mode==='login',register=mode==='register',reset=mode==='reset';
+  qs('#tabLogin').classList.toggle('active',login);
+  qs('#tabRegister').classList.toggle('active',register);
+  for(const form of qsa('.authPanel form'))form.classList.toggle('active',form.dataset.mode===mode);
+  qs('.authHead h2').textContent=({login:'Acesse sua conta',register:'Crie sua conta',forgot:'Recupere seu acesso',reset:'Escolha uma nova senha'})[mode];
+  qs('.authHead p').textContent=({login:'Continue seus estudos de onde parou.',register:'Uma conta para o Edital Vertical e o Portal do Aluno.',forgot:'Informe o e-mail da sua conta ALTITUDE.',reset:'Use pelo menos oito caracteres.'})[mode];
+  qs('.authTabs').classList.toggle('hidden',!login&&!register);
+  qs('.authPanel').classList.toggle('enroll',register);
+  qs('.authPanel').classList.toggle('recovery',!login&&!register);
+  qs('#forgotBtn').classList.toggle('hidden',!login);
+  qs('#authMessage').classList.remove('show');
+  if(!login)qs('#loginPassword').value='';
+  if(!register){qs('#senha').value='';qs('#confirma').value=''}
+  if(mode==='forgot')qs('#recoverMail').value=qs('#email').value||qs('#loginEmail').value;
 }
+const recoveryClient=window.supabase.createClient(ALTITUDE_URL,ALTITUDE_ANON,{
+  global:{fetch:timedFetch},auth:{storageKey:'ev-recovery-v26',autoRefreshToken:false,detectSessionInUrl:false,flowType:'pkce'}
+});
+qs('#forgotBtn').onclick=qs('#regHelp').onclick=()=>setAuthTab('forgot');
+qs('#cancelReset').onclick=()=>setAuthTab('login');
+qs('#mailForm').onsubmit=async e=>{
+  e.preventDefault();
+  const btn=qs('#mailSubmit');btn.disabled=true;
+  try{
+    const {error}=await recoveryClient.auth.resetPasswordForEmail(qs('#recoverMail').value.trim().toLowerCase(),{redirectTo:location.origin+'/edital-vertical/?recuperar=1'});
+    if(error)throw error;
+    showAuthMessage('Se houver conta com esse e-mail, abra o link recebido neste navegador para cadastrar a nova senha.');
+  }catch{showAuthMessage('Não foi possível enviar o link agora. Aguarde um momento e tente de novo.',true)}
+  finally{btn.disabled=false}
+};
+async function startRecovery(){
+  const code=new URLSearchParams(location.search).get('code');
+  history.replaceState(null,'',location.pathname);
+  setAuthTab('forgot');
+  try{
+    if(!code)throw Error();
+    const {data,error}=await recoveryClient.auth.exchangeCodeForSession(code);
+    if(error||!data?.session)throw Error();
+    setAuthTab('reset');
+  }catch{showAuthMessage('Este link expirou ou foi aberto em outro navegador. Solicite um novo link.',true)}
+}
+qs('#newForm').onsubmit=async e=>{
+  e.preventDefault();
+  const password=qs('#newPass').value;
+  if(password!==qs('#repeatPass').value)return showAuthMessage('As senhas precisam ser iguais.',true);
+  const btn=qs('#newSubmit');btn.disabled=true;
+  try{
+    const {error}=await recoveryClient.auth.updateUser({password});
+    if(error)throw error;
+    await recoveryClient.auth.signOut({scope:'local'}).catch(()=>{});
+    qs('#newForm').reset();
+    setAuthTab('login');
+    showAuthMessage('Senha atualizada. Entre com a nova senha.');
+  }catch{showAuthMessage('Não foi possível alterar a senha. Verifique se o link ainda é válido ou escolha outra senha.',true)}
+  finally{btn.disabled=false}
+};
 function updateAuthUI(){
   const chip=qs('#userChip');
   const gate=qs('#landingGate');
@@ -595,28 +767,31 @@ async function entrarComContaAltitude(session, explicito=false){
   })();
   return altitudeSSOPending;
 }
-async function googleAvailable(){
+async function googleAvailable(url,key){
   try{
-    const response=await timedFetch(ALTITUDE_URL+'/auth/v1/settings',{headers:{apikey:ALTITUDE_ANON},cache:'no-store'});
+    const response=await timedFetch(url+'/auth/v1/settings',{headers:{apikey:key},cache:'no-store'});
     return response.ok && (await response.json()).external?.google===true;
   }catch{return false}
 }
 async function loginGoogle(){
+  const button=qs('#googleLoginBtn');
+  button.disabled=true;
+  showAuthMessage('Conferindo acesso com Google…');
   try{
-    if(!await googleAvailable())throw Error();
+    const cfg=window.EDITAL_VERTICAL_SUPABASE||{};
+    const [portal,study]=await Promise.all([googleAvailable(ALTITUDE_URL,ALTITUDE_ANON),cfg.url&&googleAvailable(cfg.url,cfg.anonKey)]);
+    const client=portal?altitudeAuth:study?supabaseClient:null;
+    if(!client)throw Error();
     sessionStorage.removeItem('ev_sso_manual_logout');
-    const {error}=await altitudeAuth.auth.signInWithOAuth({
+    if(portal)sessionStorage.removeItem('ev_google_study');
+    else sessionStorage.setItem('ev_google_study','1');
+    const {error}=await client.auth.signInWithOAuth({
       provider:'google',options:{redirectTo:location.origin+'/edital-vertical/',queryParams:{prompt:'select_account'}}
     });
     if(error)throw error;
-  }catch{showAuthMessage('Google indisponível. Entre com o e-mail e a senha do Portal do Aluno.',true)}
+  }catch{showAuthMessage('A conexão com Google está indisponível. Tente novamente ou entre com seu e-mail e senha.',true)}
+  finally{button.disabled=false}
 }
-googleAvailable().then(enabled=>{
-  if(enabled){
-    qs('#googleLoginBtn').style.display='';
-    qs('.authDivider').style.display='';
-  }
-});
 async function loginEmail(email,password){
   if(!supabaseClient){
     showAuthMessage('O banco de estudos ainda não foi conectado.',true);
@@ -634,20 +809,17 @@ async function loginEmail(email,password){
   // Compatibilidade: usuários que já tinham conta independente no Edital Vertical.
   const {data:legacy,error:erroAnterior}=await supabaseClient.auth.signInWithPassword({email,password});
   if(erroAnterior){
-    showAuthMessage('E-mail ou senha não conferem na ALTITUDE. Use a senha do Portal do Aluno ou recupere-a em portalaltitude.com.br/login/.',true);
+    showAuthMessage('E-mail ou senha não conferem na ALTITUDE. Use a senha do Portal do Aluno ou clique em “Esqueci minha senha”.',true);
   }else{
     applySession(legacy.session);
     sessionStorage.removeItem('ev_sso_manual_logout');
     qs('#authMessage')?.classList.remove('show');
   }
 }
-async function registerEmail(){
-  location.assign('/cadastro/');
-}
 // O OAuth Google e a sessão existente do Portal usam a mesma chave de
 // armazenamento do Portal do Aluno; a troca de sessão se faz sem nova senha.
 altitudeAuth.auth.onAuthStateChange((event,session)=>{
-  if(event==='SIGNED_IN' && session && !currentUser && supabaseClient &&
+  if(!recoveryActive && event==='SIGNED_IN' && session && !currentUser && supabaseClient &&
      sessionStorage.getItem('ev_sso_manual_logout')!=='1'){
     setTimeout(()=>entrarComContaAltitude(session).catch(()=>{}),0);
   }
@@ -756,21 +928,398 @@ qs('#loginForm')?.addEventListener('submit',async(e)=>{
     if(!currentUser)showAuthMessage('Não foi possível concluir o acesso. Confira a conexão e tente novamente.',true);
   }finally{clearTimeout(timer);btn.disabled=false}
 });
-qs('#registerForm')?.addEventListener('submit',async(e)=>{
-  e.preventDefault();
-  await registerEmail();
+for(const btn of qsa('.toggle-pass'))btn.onclick=()=>{
+  const input=document.getElementById(btn.dataset.target);
+  const show=input.type==='password';input.type=show?'text':'password';
+  btn.textContent=show?'Ocultar':'Ver';btn.setAttribute('aria-pressed',String(show));
+};
+(()=>{
+const sb=altitudeAuth;
+
+const $ = (id) => document.getElementById(id);
+
+const form = $("form-cadastro");
+const btnEnviar = $("btn-enviar");
+const formMsg = $("form-msg");
+
+const nomeEl = $("nome");
+const cpfEl = $("cpf");
+const nascEl = $("nascimento");
+const emailEl = $("email");
+const confEmailEl = $("confirma-email");
+const cadastroRecoveryBox = $("cadastroRecoveryBox");
+const senhaEl = $("senha");
+const confEl = $("confirma");
+const telEl = $("telefone");
+const objetivoEl = $("objetivo");
+const termosEl = $("termos");
+
+const fb = {
+  nome: $("fb-nome"),
+  cpf: $("fb-cpf"),
+  nascimento: $("fb-nascimento"),
+  email: $("fb-email"),
+  confirmaEmail: $("fb-confirma-email"),
+  senha: $("fb-senha"),
+  confirma: $("fb-confirma"),
+  telefone: $("fb-telefone"),
+  objetivo: $("fb-objetivo")
+};
+
+function onlyDigits(v) {
+  return String(v || "").replace(/\D/g, "");
+}
+
+function maskCPF(v) {
+  const d = onlyDigits(v).slice(0, 11);
+  return d
+    .replace(/^(\d{3})(\d)/, "$1.$2")
+    .replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3")
+    .replace(/\.(\d{3})(\d)/, ".$1-$2");
+}
+
+function maskPhone(v) {
+  const d = onlyDigits(v).slice(0, 11);
+  if (d.length <= 10) {
+    return d
+      .replace(/^(\d{2})(\d)/, "($1) $2")
+      .replace(/(\d{4})(\d)/, "$1-$2");
+  }
+  return d
+    .replace(/^(\d{2})(\d)/, "($1) $2")
+    .replace(/(\d{5})(\d)/, "$1-$2");
+}
+
+function showMsg(text, type = "error") {
+  if (!formMsg) return;
+  formMsg.hidden = !text;
+  formMsg.textContent = text || "";
+  formMsg.className = type === "error" ? "form-msg error" : "form-msg";
+}
+
+function setValid(input, msgEl, msg = "") {
+  if (input) {
+    input.classList.add("is-valid");
+    input.classList.remove("is-invalid");
+  }
+  if (msgEl) {
+    msgEl.textContent = msg;
+    msgEl.classList.add("ok");
+  }
+}
+
+function setInvalid(input, msgEl, msg) {
+  if (input) {
+    input.classList.add("is-invalid");
+    input.classList.remove("is-valid");
+  }
+  if (msgEl) {
+    msgEl.textContent = msg || "";
+    msgEl.classList.remove("ok");
+  }
+}
+
+function validarCPF(cpf) {
+  cpf = onlyDigits(cpf);
+  if (cpf.length !== 11) return false;
+  if (/^(\d)\1{10}$/.test(cpf)) return false;
+
+  let soma = 0;
+  for (let i = 0; i < 9; i++) soma += parseInt(cpf.charAt(i)) * (10 - i);
+  let resto = 11 - (soma % 11);
+  if (resto >= 10) resto = 0;
+  if (resto !== parseInt(cpf.charAt(9))) return false;
+
+  soma = 0;
+  for (let i = 0; i < 10; i++) soma += parseInt(cpf.charAt(i)) * (11 - i);
+  resto = 11 - (soma % 11);
+  if (resto >= 10) resto = 0;
+  return resto === parseInt(cpf.charAt(10));
+}
+
+function validarNome() {
+  const v = (nomeEl?.value || "").trim();
+  if (v.length < 3) {
+    setInvalid(nomeEl, fb.nome, "Informe seu nome completo.");
+    return false;
+  }
+  setValid(nomeEl, fb.nome, "");
+  return true;
+}
+
+function validarCampoCPF() {
+  const v = cpfEl?.value || "";
+  if (!validarCPF(v)) {
+    setInvalid(cpfEl, fb.cpf, "CPF inválido.");
+    return false;
+  }
+  setValid(cpfEl, fb.cpf, "CPF válido.");
+  return true;
+}
+
+function validarNascimento() {
+  if (!nascEl?.value) {
+    setInvalid(nascEl, fb.nascimento, "Informe a data de nascimento.");
+    return false;
+  }
+  setValid(nascEl, fb.nascimento, "");
+  return true;
+}
+
+function validarEmail() {
+  const v = (emailEl?.value || "").trim();
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  if (!ok) {
+    setInvalid(emailEl, fb.email, "E-mail inválido.");
+    return false;
+  }
+  setValid(emailEl, fb.email, "");
+  return true;
+}
+
+function validarConfirmacaoEmail() {
+  const email = (emailEl?.value || "").trim().toLowerCase();
+  const confirma = (confEmailEl?.value || "").trim().toLowerCase();
+  if (!confirma || confirma !== email) {
+    setInvalid(confEmailEl, fb.confirmaEmail, "Os e-mails não coincidem.");
+    return false;
+  }
+  setValid(confEmailEl, fb.confirmaEmail, "E-mails conferem.");
+  return true;
+}
+
+function validarSenha() {
+  const v = senhaEl?.value || "";
+  if (v.length < 8) {
+    setInvalid(senhaEl, fb.senha, "A senha deve ter no mínimo 8 caracteres.");
+    return false;
+  }
+  setValid(senhaEl, fb.senha, "");
+  return true;
+}
+
+function validarConfirmacao() {
+  const s1 = senhaEl?.value || "";
+  const s2 = confEl?.value || "";
+  if (!s2 || s1 !== s2) {
+    setInvalid(confEl, fb.confirma, "As senhas não coincidem.");
+    return false;
+  }
+  setValid(confEl, fb.confirma, "Senhas conferem.");
+  return true;
+}
+
+function validarTelefone() {
+  const d = onlyDigits(telEl?.value || "");
+  if (!(d.length === 10 || d.length === 11)) {
+    setInvalid(telEl, fb.telefone, "Informe telefone com DDD.");
+    return false;
+  }
+  setValid(telEl, fb.telefone, "");
+  return true;
+}
+
+function validarObjetivo() {
+  if (!objetivoEl?.value) {
+    setInvalid(objetivoEl, fb.objetivo, "Selecione uma opção.");
+    return false;
+  }
+  setValid(objetivoEl, fb.objetivo, "");
+  return true;
+}
+
+function validarTermos() {
+  return !!termosEl?.checked;
+}
+
+function toggleSubmit() {
+  const ok =
+    validarNome() &&
+    validarCampoCPF() &&
+    validarNascimento() &&
+    validarEmail() &&
+    validarConfirmacaoEmail() &&
+    validarSenha() &&
+    validarConfirmacao() &&
+    validarTelefone() &&
+    validarObjetivo() &&
+    validarTermos();
+
+  if (btnEnviar) btnEnviar.disabled = !ok;
+}
+
+async function checkRegistrationExists(email, rawCpf) {
+  if (!sb) return { cpf_existe: false, email_existe: false };
+  const { data, error } = await sb.rpc("verificar_cadastro_aluno", {
+    p_email: String(email || "").trim().toLowerCase(),
+    p_cpf: onlyDigits(rawCpf)
+  });
+  if (error) throw error;
+  return data || { cpf_existe: false, email_existe: false };
+}
+
+cpfEl?.addEventListener("input", (e) => {
+  e.target.value = maskCPF(e.target.value);
+  validarCampoCPF();
+  toggleSubmit();
 });
+
+telEl?.addEventListener("input", (e) => {
+  e.target.value = maskPhone(e.target.value);
+  validarTelefone();
+  toggleSubmit();
+});
+
+nomeEl?.addEventListener("input", () => {
+  validarNome();
+  toggleSubmit();
+});
+
+nascEl?.addEventListener("input", () => {
+  validarNascimento();
+  toggleSubmit();
+});
+
+nascEl?.addEventListener("change", () => {
+  validarNascimento();
+  toggleSubmit();
+});
+
+emailEl?.addEventListener("input", () => {
+  validarEmail();
+  validarConfirmacaoEmail();
+  if (cadastroRecoveryBox) cadastroRecoveryBox.hidden = true;
+  toggleSubmit();
+});
+
+confEmailEl?.addEventListener("input", () => {
+  validarConfirmacaoEmail();
+  toggleSubmit();
+});
+
+senhaEl?.addEventListener("input", () => {
+  validarSenha();
+  validarConfirmacao();
+  toggleSubmit();
+});
+
+confEl?.addEventListener("input", () => {
+  validarConfirmacao();
+  toggleSubmit();
+});
+
+objetivoEl?.addEventListener("change", () => {
+  validarObjetivo();
+  toggleSubmit();
+});
+
+termosEl?.addEventListener("change", () => {
+  toggleSubmit();
+});
+
+form?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  showMsg("", "ok");
+
+  toggleSubmit();
+  if (btnEnviar?.disabled) {
+    showMsg("Preencha corretamente todos os campos.", "error");
+    return;
+  }
+
+  const payloadAluno = {
+    nome: nomeEl.value.trim(),
+    cpf: onlyDigits(cpfEl.value),
+    data_nascimento: nascEl.value,
+    email: emailEl.value.trim().toLowerCase(),
+    telefone: onlyDigits(telEl.value),
+    objetivo: objetivoEl.value,
+    status: "ATIVO"
+  };
+
+  try {
+    btnEnviar.disabled = true;
+    btnEnviar.textContent = "Enviando...";
+
+    const disponibilidade = await checkRegistrationExists(payloadAluno.email, payloadAluno.cpf);
+    if (disponibilidade.cpf_existe) {
+      setInvalid(cpfEl, fb.cpf, "CPF já cadastrado.");
+      showMsg("Este CPF já possui cadastro. Se você digitou o e-mail errado ou ainda não confirmou a conta, use a recuperação abaixo.", "error");
+      if (cadastroRecoveryBox) cadastroRecoveryBox.hidden = false;
+      btnEnviar.disabled = false;
+      btnEnviar.textContent = "Criar conta";
+      return;
+    }
+
+    if (disponibilidade.email_existe) {
+      setInvalid(emailEl, fb.email, "E-mail já cadastrado.");
+      showMsg("Este e-mail já está cadastrado. Entre na conta ou use a recuperação de acesso.", "error");
+      if (cadastroRecoveryBox) cadastroRecoveryBox.hidden = false;
+      btnEnviar.disabled = false;
+      btnEnviar.textContent = "Criar conta";
+      return;
+    }
+
+    const emailConfirmado = window.AltitudeDialog
+      ? await window.AltitudeDialog.confirm({
+          title: "Confirme seu e-mail",
+          message: `O link de ativação será enviado para ${payloadAluno.email}. Confirme se o endereço está correto.`,
+          confirmText: "O e-mail está correto"
+        })
+      : window.confirm(`O link de ativação será enviado para ${payloadAluno.email}. O e-mail está correto?`);
+    if (!emailConfirmado) {
+      btnEnviar.disabled = false;
+      btnEnviar.textContent = "Criar conta";
+      emailEl?.focus();
+      return;
+    }
+
+    const { data: authData, error: authError } = await sb.auth.signUp({
+      email: payloadAluno.email,
+      password: senhaEl.value,
+      options: {
+        emailRedirectTo: location.origin+'/edital-vertical/',
+        data: {
+          perfil: "ALUNO",
+          nome: payloadAluno.nome,
+          cpf: payloadAluno.cpf,
+          data_nascimento: payloadAluno.data_nascimento,
+          telefone: payloadAluno.telefone,
+          objetivo: payloadAluno.objetivo
+        }
+      }
+    });
+
+    if (authError) throw authError;
+    if (!authData?.user?.id) throw new Error("Usuário criado sem ID.");
+
+    const confirmacaoPendente = !authData.session;
+    form.reset();
+    setAuthTab('login');
+    qs('#loginEmail').value=payloadAluno.email;
+    if(confirmacaoPendente)showAuthMessage('Cadastro enviado. Confira seu e-mail para ativar a conta.');
+    else await entrarComContaAltitude(authData.session,true);
+  } catch (err) {
+    console.error(err);
+    showMsg(err.message || "Erro ao cadastrar.", "error");
+  } finally {
+    btnEnviar.textContent = "Criar conta";
+    toggleSubmit();
+  }
+});
+
+})();
 qs('#logoutBtn')?.addEventListener('click',async()=>{
   sessionStorage.setItem('ev_sso_manual_logout','1');
   if(supabaseClient) await supabaseClient.auth.signOut();
   currentUser=null;
   updateAuthUI();
 });
-setAuthTab('login');
+if(recovering)startRecovery();else setAuthTab('login');
 updateAuthUI();
 initSupabase().then(async()=>{
   const {data}=await altitudeAuth.auth.getSession();
-  if(data?.session && !currentUser && sessionStorage.getItem('ev_sso_manual_logout')!=='1'){
+  if(!recovering && data?.session && !currentUser && sessionStorage.getItem('ev_sso_manual_logout')!=='1'){
     await entrarComContaAltitude(data.session);
   }
 }).catch(error=>console.warn('Inicialização de contas:',error.message));
@@ -806,14 +1355,18 @@ async function setFile(f){
     '</div>';
 
   try{
-    const {text,pages,annexStart,firstPageText}=await readProgrammaticAnnex(currentFile,(msg)=>{
+    const {text,pages,annexStart,firstPageText,fullText}=await readProgrammaticAnnex(currentFile,(msg)=>{
       const p=qs('#analysisProgress');
       if(p)p.textContent=msg;
     });
 
-    const sections=extractCargoSections(text);
+    let sections=readRoles(fullText);
+    if(!sections.length)sections=extractCargoSections(text).filter(x=>!/^\/?área$|\b(de|da|do)$/i.test(x.cargo.trim()));
+    if(fullText.includes('[OCR indisponível'))alert('Uma ou mais páginas ficaram sem OCR. Confira o programa no PDF antes de salvar.');
     examInfo={...extractExamInfo(firstPageText),file:currentFile.name};
     pendingAnalysis={sections,pages,annexStart,examInfo};
+    fileInfo.textContent=[examInfo.name,examInfo.edital,examInfo.organizer,pages+' páginas'].filter(Boolean).join(' · ');
+    fileInfo.title=currentFile.name;
 
     if(!sections.length){
       throw new Error('Nenhum cargo foi identificado no conteúdo programático.');
@@ -878,7 +1431,11 @@ async function readProgrammaticAnnex(file,onProgress){
   // Não presumimos que o conteúdo programático está sempre no Anexo I.
   for(let p=1;p<=total;p++){
     onProgress?.('Lendo e pesquisando os cargos... página '+p+' de '+total);
-    const txt=await pageText(doc,p);
+    let txt=await pageText(doc,p);
+    if(txt.replace(/\s/g,'').length<25){
+      onProgress?.('Reconhecimento de imagem em português · página '+p);
+      try{txt=await scan(doc,p)||txt}catch{txt+='\n[OCR indisponível na página '+p+']'}
+    }
     pageTexts.push(txt);
     if(p===1)firstPageText=txt;
     if(p%20===0)await new Promise(resolve=>setTimeout(resolve,0));
@@ -1004,6 +1561,9 @@ function normalizeText(text){
 
 
 function extractExamInfo(firstPageText){
+  const front=cleanLine(firstPageText);
+  const police=front.match(/POLÍCIA CIVIL DO ESTADO DO TOCANTINS \(PCTO\).*?EDITAL Nº (\d+) .*? PERITO OFICIAL DE POLÍCIA CIVIL, DE (\d+ DE [A-ZÇ]+ DE \d{4})/i);
+  if(police)return {name:'Polícia Civil do Tocantins · Perito Oficial',edital:'Edital nº '+police[1]+' · '+police[2].toLowerCase(),organizer:/Cebraspe/i.test(front)?'Cebraspe':''};
   const normalized=normalizeText(firstPageText);
   const lines=normalized.split(/\n/).map(cleanLine).filter(Boolean);
   const editalLine=lines.find(x=>/EDITAL.*CONCURSO P[ÚU]BLICO/i.test(x)) || '';
@@ -1365,18 +1925,25 @@ function showCargoStep(sections,pages){
     '<div class="card" style="box-shadow:none;border:2px solid #cfe2ff">'+
       '<div style="font-size:12px;font-weight:800;color:var(--blue);margin-bottom:6px">ETAPA 2 DE 3</div>'+
       '<h2 style="margin:0 0 6px">Escolha o cargo</h2>'+
-      '<p class="muted">O PDF foi carregado. Foram identificados <b>'+sections.length+'</b> cargo(s) no Anexo I. Escolha qual conteúdo programático deseja verticalizar.</p>'+
+      '<p class="muted">O PDF foi carregado. Foram identificados <b>'+sections.length+'</b> cargo(s) no documento. Escolha qual conteúdo programático deseja verticalizar.</p>'+
       '<div id="cargoChoices" style="display:grid;gap:12px;margin-top:16px">'+
       sections.map((s,i)=>
         '<button class="btn secondary cargoChoice" data-i="'+i+'" '+
         'style="text-align:left;padding:16px;font-size:16px;border:1px solid #cfe2ff">'+
-        '🎯 '+esc(s.cargo)+
+        (s.title?'<small>Cargo '+esc(s.number||'')+' · Área '+esc(s.areaId)+' · pág. '+s.page+'</small><span>'+esc(s.title)+'</span>':esc(s.cargo)+(s.page?' · pág. '+s.page:''))+
         '</button>'
       ).join('')+
       '</div>'+
       '<div id="cargoSelectedMsg" class="hidden" style="margin-top:14px;padding:12px;border-radius:12px;background:#eef8f2;border:1px solid #cdebd9"></div>'+
     '</div>';
 
+    const filter=document.createElement('input');
+    filter.placeholder='Pesquisar cargo, área ou especialidade';
+    filter.style.cssText='width:100%;padding:12px;border:1px solid #abc;border-radius:10px';
+    qs('#cargoChoices').before(filter);
+    filter.oninput=()=>qsa('.cargoChoice').forEach(b=>b.style.display=searchKey(b.textContent).includes(searchKey(filter.value))?'':'none');
+    analyze.disabled=true;
+    selectedCargoSection=null;
   qsa('.cargoChoice').forEach(btn=>btn.addEventListener('click',()=>{
     qsa('.cargoChoice').forEach(x=>{
       x.style.background='#eef4ff';
@@ -1384,6 +1951,7 @@ function showCargoStep(sections,pages){
       x.style.borderColor='#cfe2ff';
     });
 
+    qsa('.cargoChoice').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
     btn.style.background='var(--blue)';
     btn.style.color='#fff';
     btn.style.borderColor='var(--blue)';
@@ -1393,9 +1961,18 @@ function showCargoStep(sections,pages){
 
     const msg=qs('#cargoSelectedMsg');
     msg.classList.remove('hidden');
-    msg.innerHTML='<b>Cargo selecionado:</b> '+esc(selectedCargoSection.cargo)+
-      '<div class="muted" style="margin-top:4px">'+(saved?'Progresso salvo encontrado. Ao analisar, vamos recuperar suas estatísticas.':'Agora o botão “Analisar edital” foi liberado.')+'</div>';
-
+    msg.innerHTML='<strong>Confira o programa antes de gerar o plano</strong><p>Edite o cargo e as disciplinas. Use uma linha por disciplina no formato grupo | disciplina | conteúdo. Confira se os conhecimentos gerais e específicos correspondem à sua área.</p><input aria-label="Nome do cargo" id="role26" style="width:100%;padding:10px"><textarea id="outline26" aria-label="Disciplinas e assuntos" rows="12" style="width:100%;padding:12px;line-height:1.5;margin:12px 0"></textarea><details><summary>Ver texto extraído</summary><pre style="white-space:pre-wrap;max-height:300px;overflow:auto"></pre></details><p id="saved26"></p><button class="btn" id="go26">Confirmar e analisar</button>';
+    if(selectedCargoSection.groups){
+      msg.innerHTML='<strong>'+esc(selectedCargoSection.cargo)+'</strong><p>Confira as disciplinas. Abra cada uma para consultar os assuntos.</p>'+
+        selectedCargoSection.groups.map(g=>'<details><summary>'+esc(g.kind)+' · '+esc(g.area)+'</summary>'+esc(g.content)+'</details>').join('')+
+        '<details><summary>Editar cargo e programa</summary><input id="role26" aria-label="Cargo" style="width:100%;padding:10px"><p>Uma linha por disciplina, no formato grupo | disciplina | conteúdo.</p><textarea id="outline26" aria-label="Programa" rows="10" style="width:100%"></textarea></details><p id="saved26"></p><button class="btn" id="go26">Confirmar e iniciar avaliação →</button>';
+    }
+    qs('#role26').value=selectedCargoSection.cargo;
+    qs('#outline26').value=outline(selectedCargoSection);
+    qs('#saved26').textContent=saved?'Já existe progresso para este cargo. A análise vai recuperá-lo sem substituir os dados.':'';
+    if(msg.querySelector('pre'))msg.querySelector('pre').textContent=selectedCargoSection.body;
+    qs('#go26').onclick=runAnalysis;
+    msg.scrollIntoView({block:'start'});
     analyze.disabled=false;
     analyze.textContent='Analisar edital';
   }));
@@ -1406,7 +1983,7 @@ function chooseCargoUI(sections,pages){
 }
 
 function applyCargo(section,pages){
-  topics=parseDisciplineTopics(section.body,section.cargo);
+  topics=section.rows||parseDisciplineTopics(section.body,section.cargo);
   render();
   qs('#emptyState').classList.add('hidden');
   qs('#loadedState').classList.remove('hidden');
@@ -1431,8 +2008,7 @@ function applyCargo(section,pages){
     '</div>';
   qs('#seeVertical').onclick=()=>{setView('inicio');qs('.tab[data-tab="vertical"]')?.click()};
   qs('#changeCargo').onclick=()=>chooseCargoUI(pendingAnalysis.sections,pendingAnalysis.pages);
-  setView('inicio');
-  qs('.tab[data-tab="vertical"]')?.click();
+  setView('estudar');
 }
 
 async function runAnalysis(){
@@ -1443,6 +2019,18 @@ async function runAnalysis(){
     return;
   }
 
+  if(qs('#role26')){
+    const cargo=qs('#role26').value.trim(),rows=[];
+    for(const row of qs('#outline26').value.split('\n').filter(x=>x.trim())){
+      const [kind,area,...rest]=row.split('|').map(x=>x.trim());
+      const body=rest.join('|').trim();
+      if(!kind||!area||!body)return alert('Confira a linha: '+row.slice(0,90));
+      const parts=selectedCargoSection.groups?body.replace(/(\d+)\. (\d+) (?=[A-ZÀ-Ý])/g,'$1.$2 ').split(/(?<=\.)\s+(?=\d{1,2}(?:\.\d+)* [A-ZÀ-Ý])/):body.split(/(?<=\.)\s+(?=[A-ZÀ-Ý])|;\s+(?=[A-ZÀ-Ý])/);
+      for(const content of parts)rows.push({id:rows.length+1,sourceOrder:rows.length+1,itemNumber:'',knowledge:kind,area,content,status:'A Estudar',q:0,c:0,e:0,note:''});
+    }
+    if(cargo.length<3||!rows.length)return alert('Informe o cargo e o conteúdo.');
+    selectedCargoSection={...selectedCargoSection,cargo,rows};
+  }
   running=true;
   analyze.disabled=true;
   analyze.textContent='Analisando...';
@@ -1463,7 +2051,7 @@ async function runAnalysis(){
       const box=qs('#analysis');
       box.innerHTML='<h3>Progresso recuperado</h3><p>Este edital já estava salvo. Suas questões, status e anotações foram restaurados.</p>';
     }else{
-      topics=parseDisciplineTopics(selectedCargoSection.body,selectedCargoSection.cargo);
+
       applyCargo(selectedCargoSection,pendingAnalysis?.pages||0);
     }
   }catch(e){
@@ -1522,7 +2110,7 @@ function render(){
 qs('#globalSearch')?.addEventListener('input',e=>{if(!topics.length)return;qs('#filter').value=e.target.value;render();qs('.tab[data-tab="vertical"]')?.click()});
 
 async function logoPngBase64(){
-  const svg=await fetch('./logo.svg?v=15').then(r=>{
+  const svg=await fetch('./marca26.svg').then(r=>{
     if(!r.ok) throw new Error('Logo não encontrada');
     return r.text();
   });

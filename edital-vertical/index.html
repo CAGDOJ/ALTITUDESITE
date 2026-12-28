@@ -145,7 +145,21 @@
 #go26{margin-top:14px}
 @media(max-width:900px){#landingGate .landingWrap{display:flex;flex-direction:column;gap:22px;max-width:480px}#landingGate .landingHero{order:0;width:100%}#landingGate .authPanel{order:1;width:100%}#landingGate .landingLogo{width:205px;margin:0 auto 12px}#landingGate .landingHero h1{font-size:28px;text-align:center}#landingGate :is(.landingLead,.eyebrow,.evOrbit){display:none}}
 </style>
-</head>
+<style>
+#landingGate .recovery :is(.googleLogin,.authDivider){display:none!important}
+#forgotBtn,#cancelReset,#regHelp,.toggle-pass{cursor:pointer;background:none;border:none;color:#075a83;font-size:14px;font-weight:600;padding:10px}
+#forgotBtn,#cancelReset{width:100%;margin-top:6px}
+#form-cadastro .check{display:flex;align-items:flex-start;gap:9px;line-height:1.5}
+#form-cadastro #termos{width:18px;height:18px;flex:none}
+#form-cadastro select{width:100%;border:1px solid #b8cada;border-radius:10px;padding:12px;background:white}
+.password-input-wrap{display:flex;align-items:center}
+.password-input-wrap input,.form-group{min-width:0}
+.feedback:not(.ok),.form-msg.error{color:#ab2640}
+.feedback.ok{color:#067561}
+#form-cadastro button:disabled{opacity:.6}
+#landingGate:has(.enroll) .landingWrap{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);max-width:1190px;gap:32px}
+@media(min-width:901px){#form-cadastro.active{grid-template-columns:repeat(2,minmax(0,1fr))}#form-cadastro>:is(.terms,.registration-recovery-box,.form-msg,.authPrimary,:first-child){grid-column:1/-1}}
+</style></head>
 <body>
 <section id="landingGate" class="landingGate">
   <div class="landingWrap">
@@ -182,18 +196,110 @@
         <button id="tabRegister" type="button">Criar conta</button>
       </div>
 
-      <form id="loginForm" class="authForm active">
+      <form id="loginForm" data-mode="login" class="authForm active">
         <div><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="seuemail@gmail.com"></div>
         <div><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Sua senha"></div>
         <button class="authPrimary" type="submit">Entrar</button>
       </form>
 
-<form id="registerForm" class="authForm">
-        <p class="muted" style="font-size:14px;line-height:1.5;margin:0">Seu cadastro é único para o Portal do Aluno e o Edital Vertical. Crie a conta na ALTITUDE e retorne aqui para entrar.</p>
-        <button class="authPrimary" type="submit">Cadastrar na ALTITUDE</button>
-      </form>
+<button id="forgotBtn" type="button">Esqueci minha senha</button>
+<form id="form-cadastro" class="authForm" data-mode="register" novalidate>
+            <div class="form-group">
+                <label for="nome">Nome completo</label>
+                <input id="nome" name="name" type="text" autocomplete="name" placeholder="Digite seu nome completo" required style="text-transform: uppercase;">
+                <small class="feedback" id="fb-nome" aria-live="polite"></small>
+            </div>
 
-      <div style="font-size:12px;margin-top:10px;text-align:center"><a href="/login/" style="color:#1269d8;font-weight:700">Esqueci minha senha da ALTITUDE</a></div>
+            <div class="form-group">
+                <label for="cpf">CPF</label>
+                <input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" required>
+                <small class="feedback" id="fb-cpf" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="nascimento">Data de nascimento</label>
+                <input id="nascimento" name="nascimento" type="date" required>
+                <small class="feedback" id="fb-nascimento" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="seunome@gmail.com" required>
+                <small class="feedback" id="fb-email" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group email-confirm-grid">
+                <label for="confirma-email">Confirme seu e-mail</label>
+                <input id="confirma-email" name="email_confirm" type="email" autocomplete="email" placeholder="Digite o mesmo e-mail novamente" required>
+                <small class="feedback" id="fb-confirma-email" aria-live="polite"></small>
+            </div>
+
+            <div id="cadastroRecoveryBox" class="registration-recovery-box" hidden>
+              <button id="regHelp" type="button">Recuperar minha conta</button></div>
+
+            <div class="form-group has-icon">
+                <label for="senha">Senha</label>
+                <div class="password-input-wrap">
+                    <input id="senha" name="password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+                    <button type="button" class="toggle-pass" data-target="senha" aria-label="Mostrar senha" aria-pressed="false">
+                        Ver
+                    </button>
+                </div>
+                <small class="feedback" id="fb-senha" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group has-icon">
+                <label for="confirma">Confirme a senha</label>
+                <div class="password-input-wrap">
+                    <input id="confirma" name="confirm" type="password" autocomplete="new-password" placeholder="Repita a senha" minlength="8" required>
+                    <button type="button" class="toggle-pass" data-target="confirma" aria-label="Mostrar senha" aria-pressed="false">
+                        Ver
+                    </button>
+                </div>
+                <small class="feedback" id="fb-confirma" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="telefone">Telefone (WhatsApp) — com DDD</label>
+                <input id="telefone" name="tel" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" required>
+                <small class="feedback" id="fb-telefone" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="objetivo">Qual seu objetivo?</label>
+                <select id="objetivo" name="objetivo" required>
+                    <option value="" selected disabled>Selecione…</option>
+                    <option>Certificado para horas complementares</option>
+                    <option>Estudar para concursos</option><option>Aprender um novo tema</option>
+                    <option>Reciclagem profissional</option>
+                </select>
+                <small class="feedback" id="fb-objetivo" aria-live="polite"></small>
+            </div>
+
+            <div class="terms">
+                <label class="check">
+                    <input id="termos" type="checkbox" required>
+                    <span>
+                        Eu li e concordo com os
+                        <a href="/contrato/" target="_blank">Termos de Contrato</a>
+                        e a
+                        <a href="/politicadeprivacidade/" target="_blank">Política de Privacidade</a>.
+                    </span>
+                </label>
+            </div>
+
+            <button id="btn-enviar" class="authPrimary" type="submit" disabled>Criar conta</button>
+
+            
+<div id="form-msg" role="status" hidden></div></form>
+<form id="mailForm" class="authForm" data-mode="forgot">
+<label>E-mail<input id="recoverMail" type="email" required autocomplete="email"></label>
+<button id="mailSubmit" class="authPrimary">Enviar link de recuperação</button>
+<button type="button" id="cancelReset">Voltar para entrar</button></form>
+<form id="newForm" class="authForm" data-mode="reset">
+<label>Nova senha<input id="newPass" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>Confirmar nova senha<input id="repeatPass" type="password" minlength="8" required autocomplete="new-password"></label>
+<button class="authPrimary" id="newSubmit">Salvar senha</button></form>
       <div id="authMessage" class="authMsg" role="status" aria-live="polite"></div>
       <div class="landingFoot">Edital Vertical · seus estudos organizados em um só lugar.</div>
     </aside>
@@ -305,10 +411,13 @@ let supabaseClient=null;
 // com o portal, mas o banco de editais mantém a sua própria sessão isolada.
 const ALTITUDE_URL='https://qwidlndoyhzvsrggwsba.supabase.co';
 const ALTITUDE_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF3aWRsbmRveWh6dnNyZ2d3c2JhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2NDY4MjUsImV4cCI6MjA5MjIyMjgyNX0.CPcmbAC9KXLgdLVoAY_lRqjFyVzLLMiv38vKR2DFJeE';
-const studyCallback=sessionStorage.getItem('ev_google_study')==='1'&&new URLSearchParams(location.search).has('code');
+let recoveryActive=false;
+const recovering=new URLSearchParams(location.search).has('recuperar');
+recoveryActive=recovering;
+const studyCallback=!recovering&&sessionStorage.getItem('ev_google_study')==='1'&&new URLSearchParams(location.search).has('code');
 sessionStorage.removeItem('ev_google_study');
 const altitudeAuth=window.supabase.createClient(ALTITUDE_URL,ALTITUDE_ANON,{
-  global:{fetch:timedFetch},auth:{storageKey:'altitude-auth-aluno-v17',persistSession:true,autoRefreshToken:true,detectSessionInUrl:!studyCallback,flowType:'pkce'}
+  global:{fetch:timedFetch},auth:{storageKey:'altitude-auth-aluno-v17',persistSession:true,autoRefreshToken:true,detectSessionInUrl:!recovering&&!studyCallback,flowType:'pkce'}
 });
 let altitudeSSOPending=null;
 const qs=s=>document.querySelector(s),qsa=s=>[...document.querySelectorAll(s)];
@@ -492,6 +601,7 @@ async function initSupabase(){
   });
 }
 function applySession(session){
+  if(recoveryActive)return;
   const changed=currentUser?.id!==session?.user?.id;
   currentUser=session?.user||null;
   if(currentUser){
@@ -525,13 +635,63 @@ function showAuthMessage(message,isError=false){
   el.style.color=isError?'#b4233a':'#365a82';
 }
 function setAuthTab(mode){
-  const login=mode==='login';
-  qs('#tabLogin')?.classList.toggle('active',login);
-  qs('#tabRegister')?.classList.toggle('active',!login);
-  qs('#loginForm')?.classList.toggle('active',login);
-  qs('#registerForm')?.classList.toggle('active',!login);
-  qs('#authMessage')?.classList.remove('show');
+  if(mode==='login')recoveryActive=false;
+  const login=mode==='login',register=mode==='register',reset=mode==='reset';
+  qs('#tabLogin').classList.toggle('active',login);
+  qs('#tabRegister').classList.toggle('active',register);
+  for(const form of qsa('.authPanel form'))form.classList.toggle('active',form.dataset.mode===mode);
+  qs('.authHead h2').textContent=({login:'Acesse sua conta',register:'Crie sua conta',forgot:'Recupere seu acesso',reset:'Escolha uma nova senha'})[mode];
+  qs('.authHead p').textContent=({login:'Continue seus estudos de onde parou.',register:'Uma conta para o Edital Vertical e o Portal do Aluno.',forgot:'Informe o e-mail da sua conta ALTITUDE.',reset:'Use pelo menos oito caracteres.'})[mode];
+  qs('.authTabs').classList.toggle('hidden',!login&&!register);
+  qs('.authPanel').classList.toggle('enroll',register);
+  qs('.authPanel').classList.toggle('recovery',!login&&!register);
+  qs('#forgotBtn').classList.toggle('hidden',!login);
+  qs('#authMessage').classList.remove('show');
+  if(!login)qs('#loginPassword').value='';
+  if(!register){qs('#senha').value='';qs('#confirma').value=''}
+  if(mode==='forgot')qs('#recoverMail').value=qs('#email').value||qs('#loginEmail').value;
 }
+const recoveryClient=window.supabase.createClient(ALTITUDE_URL,ALTITUDE_ANON,{
+  global:{fetch:timedFetch},auth:{storageKey:'ev-recovery-v26',autoRefreshToken:false,detectSessionInUrl:false,flowType:'pkce'}
+});
+qs('#forgotBtn').onclick=qs('#regHelp').onclick=()=>setAuthTab('forgot');
+qs('#cancelReset').onclick=()=>setAuthTab('login');
+qs('#mailForm').onsubmit=async e=>{
+  e.preventDefault();
+  const btn=qs('#mailSubmit');btn.disabled=true;
+  try{
+    const {error}=await recoveryClient.auth.resetPasswordForEmail(qs('#recoverMail').value.trim().toLowerCase(),{redirectTo:location.origin+'/edital-vertical/?recuperar=1'});
+    if(error)throw error;
+    showAuthMessage('Se houver conta com esse e-mail, abra o link recebido neste navegador para cadastrar a nova senha.');
+  }catch{showAuthMessage('Não foi possível enviar o link agora. Aguarde um momento e tente de novo.',true)}
+  finally{btn.disabled=false}
+};
+async function startRecovery(){
+  const code=new URLSearchParams(location.search).get('code');
+  history.replaceState(null,'',location.pathname);
+  setAuthTab('forgot');
+  try{
+    if(!code)throw Error();
+    const {data,error}=await recoveryClient.auth.exchangeCodeForSession(code);
+    if(error||!data?.session)throw Error();
+    setAuthTab('reset');
+  }catch{showAuthMessage('Este link expirou ou foi aberto em outro navegador. Solicite um novo link.',true)}
+}
+qs('#newForm').onsubmit=async e=>{
+  e.preventDefault();
+  const password=qs('#newPass').value;
+  if(password!==qs('#repeatPass').value)return showAuthMessage('As senhas precisam ser iguais.',true);
+  const btn=qs('#newSubmit');btn.disabled=true;
+  try{
+    const {error}=await recoveryClient.auth.updateUser({password});
+    if(error)throw error;
+    await recoveryClient.auth.signOut({scope:'local'}).catch(()=>{});
+    qs('#newForm').reset();
+    setAuthTab('login');
+    showAuthMessage('Senha atualizada. Entre com a nova senha.');
+  }catch{showAuthMessage('Não foi possível alterar a senha. Verifique se o link ainda é válido ou escolha outra senha.',true)}
+  finally{btn.disabled=false}
+};
 function updateAuthUI(){
   const chip=qs('#userChip');
   const gate=qs('#landingGate');
@@ -649,20 +809,17 @@ async function loginEmail(email,password){
   // Compatibilidade: usuários que já tinham conta independente no Edital Vertical.
   const {data:legacy,error:erroAnterior}=await supabaseClient.auth.signInWithPassword({email,password});
   if(erroAnterior){
-    showAuthMessage('E-mail ou senha não conferem na ALTITUDE. Use a senha do Portal do Aluno ou recupere-a em portalaltitude.com.br/login/.',true);
+    showAuthMessage('E-mail ou senha não conferem na ALTITUDE. Use a senha do Portal do Aluno ou clique em “Esqueci minha senha”.',true);
   }else{
     applySession(legacy.session);
     sessionStorage.removeItem('ev_sso_manual_logout');
     qs('#authMessage')?.classList.remove('show');
   }
 }
-async function registerEmail(){
-  location.assign('/cadastro/');
-}
 // O OAuth Google e a sessão existente do Portal usam a mesma chave de
 // armazenamento do Portal do Aluno; a troca de sessão se faz sem nova senha.
 altitudeAuth.auth.onAuthStateChange((event,session)=>{
-  if(event==='SIGNED_IN' && session && !currentUser && supabaseClient &&
+  if(!recoveryActive && event==='SIGNED_IN' && session && !currentUser && supabaseClient &&
      sessionStorage.getItem('ev_sso_manual_logout')!=='1'){
     setTimeout(()=>entrarComContaAltitude(session).catch(()=>{}),0);
   }
@@ -771,21 +928,398 @@ qs('#loginForm')?.addEventListener('submit',async(e)=>{
     if(!currentUser)showAuthMessage('Não foi possível concluir o acesso. Confira a conexão e tente novamente.',true);
   }finally{clearTimeout(timer);btn.disabled=false}
 });
-qs('#registerForm')?.addEventListener('submit',async(e)=>{
-  e.preventDefault();
-  await registerEmail();
+for(const btn of qsa('.toggle-pass'))btn.onclick=()=>{
+  const input=document.getElementById(btn.dataset.target);
+  const show=input.type==='password';input.type=show?'text':'password';
+  btn.textContent=show?'Ocultar':'Ver';btn.setAttribute('aria-pressed',String(show));
+};
+(()=>{
+const sb=altitudeAuth;
+
+const $ = (id) => document.getElementById(id);
+
+const form = $("form-cadastro");
+const btnEnviar = $("btn-enviar");
+const formMsg = $("form-msg");
+
+const nomeEl = $("nome");
+const cpfEl = $("cpf");
+const nascEl = $("nascimento");
+const emailEl = $("email");
+const confEmailEl = $("confirma-email");
+const cadastroRecoveryBox = $("cadastroRecoveryBox");
+const senhaEl = $("senha");
+const confEl = $("confirma");
+const telEl = $("telefone");
+const objetivoEl = $("objetivo");
+const termosEl = $("termos");
+
+const fb = {
+  nome: $("fb-nome"),
+  cpf: $("fb-cpf"),
+  nascimento: $("fb-nascimento"),
+  email: $("fb-email"),
+  confirmaEmail: $("fb-confirma-email"),
+  senha: $("fb-senha"),
+  confirma: $("fb-confirma"),
+  telefone: $("fb-telefone"),
+  objetivo: $("fb-objetivo")
+};
+
+function onlyDigits(v) {
+  return String(v || "").replace(/\D/g, "");
+}
+
+function maskCPF(v) {
+  const d = onlyDigits(v).slice(0, 11);
+  return d
+    .replace(/^(\d{3})(\d)/, "$1.$2")
+    .replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3")
+    .replace(/\.(\d{3})(\d)/, ".$1-$2");
+}
+
+function maskPhone(v) {
+  const d = onlyDigits(v).slice(0, 11);
+  if (d.length <= 10) {
+    return d
+      .replace(/^(\d{2})(\d)/, "($1) $2")
+      .replace(/(\d{4})(\d)/, "$1-$2");
+  }
+  return d
+    .replace(/^(\d{2})(\d)/, "($1) $2")
+    .replace(/(\d{5})(\d)/, "$1-$2");
+}
+
+function showMsg(text, type = "error") {
+  if (!formMsg) return;
+  formMsg.hidden = !text;
+  formMsg.textContent = text || "";
+  formMsg.className = type === "error" ? "form-msg error" : "form-msg";
+}
+
+function setValid(input, msgEl, msg = "") {
+  if (input) {
+    input.classList.add("is-valid");
+    input.classList.remove("is-invalid");
+  }
+  if (msgEl) {
+    msgEl.textContent = msg;
+    msgEl.classList.add("ok");
+  }
+}
+
+function setInvalid(input, msgEl, msg) {
+  if (input) {
+    input.classList.add("is-invalid");
+    input.classList.remove("is-valid");
+  }
+  if (msgEl) {
+    msgEl.textContent = msg || "";
+    msgEl.classList.remove("ok");
+  }
+}
+
+function validarCPF(cpf) {
+  cpf = onlyDigits(cpf);
+  if (cpf.length !== 11) return false;
+  if (/^(\d)\1{10}$/.test(cpf)) return false;
+
+  let soma = 0;
+  for (let i = 0; i < 9; i++) soma += parseInt(cpf.charAt(i)) * (10 - i);
+  let resto = 11 - (soma % 11);
+  if (resto >= 10) resto = 0;
+  if (resto !== parseInt(cpf.charAt(9))) return false;
+
+  soma = 0;
+  for (let i = 0; i < 10; i++) soma += parseInt(cpf.charAt(i)) * (11 - i);
+  resto = 11 - (soma % 11);
+  if (resto >= 10) resto = 0;
+  return resto === parseInt(cpf.charAt(10));
+}
+
+function validarNome() {
+  const v = (nomeEl?.value || "").trim();
+  if (v.length < 3) {
+    setInvalid(nomeEl, fb.nome, "Informe seu nome completo.");
+    return false;
+  }
+  setValid(nomeEl, fb.nome, "");
+  return true;
+}
+
+function validarCampoCPF() {
+  const v = cpfEl?.value || "";
+  if (!validarCPF(v)) {
+    setInvalid(cpfEl, fb.cpf, "CPF inválido.");
+    return false;
+  }
+  setValid(cpfEl, fb.cpf, "CPF válido.");
+  return true;
+}
+
+function validarNascimento() {
+  if (!nascEl?.value) {
+    setInvalid(nascEl, fb.nascimento, "Informe a data de nascimento.");
+    return false;
+  }
+  setValid(nascEl, fb.nascimento, "");
+  return true;
+}
+
+function validarEmail() {
+  const v = (emailEl?.value || "").trim();
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  if (!ok) {
+    setInvalid(emailEl, fb.email, "E-mail inválido.");
+    return false;
+  }
+  setValid(emailEl, fb.email, "");
+  return true;
+}
+
+function validarConfirmacaoEmail() {
+  const email = (emailEl?.value || "").trim().toLowerCase();
+  const confirma = (confEmailEl?.value || "").trim().toLowerCase();
+  if (!confirma || confirma !== email) {
+    setInvalid(confEmailEl, fb.confirmaEmail, "Os e-mails não coincidem.");
+    return false;
+  }
+  setValid(confEmailEl, fb.confirmaEmail, "E-mails conferem.");
+  return true;
+}
+
+function validarSenha() {
+  const v = senhaEl?.value || "";
+  if (v.length < 8) {
+    setInvalid(senhaEl, fb.senha, "A senha deve ter no mínimo 8 caracteres.");
+    return false;
+  }
+  setValid(senhaEl, fb.senha, "");
+  return true;
+}
+
+function validarConfirmacao() {
+  const s1 = senhaEl?.value || "";
+  const s2 = confEl?.value || "";
+  if (!s2 || s1 !== s2) {
+    setInvalid(confEl, fb.confirma, "As senhas não coincidem.");
+    return false;
+  }
+  setValid(confEl, fb.confirma, "Senhas conferem.");
+  return true;
+}
+
+function validarTelefone() {
+  const d = onlyDigits(telEl?.value || "");
+  if (!(d.length === 10 || d.length === 11)) {
+    setInvalid(telEl, fb.telefone, "Informe telefone com DDD.");
+    return false;
+  }
+  setValid(telEl, fb.telefone, "");
+  return true;
+}
+
+function validarObjetivo() {
+  if (!objetivoEl?.value) {
+    setInvalid(objetivoEl, fb.objetivo, "Selecione uma opção.");
+    return false;
+  }
+  setValid(objetivoEl, fb.objetivo, "");
+  return true;
+}
+
+function validarTermos() {
+  return !!termosEl?.checked;
+}
+
+function toggleSubmit() {
+  const ok =
+    validarNome() &&
+    validarCampoCPF() &&
+    validarNascimento() &&
+    validarEmail() &&
+    validarConfirmacaoEmail() &&
+    validarSenha() &&
+    validarConfirmacao() &&
+    validarTelefone() &&
+    validarObjetivo() &&
+    validarTermos();
+
+  if (btnEnviar) btnEnviar.disabled = !ok;
+}
+
+async function checkRegistrationExists(email, rawCpf) {
+  if (!sb) return { cpf_existe: false, email_existe: false };
+  const { data, error } = await sb.rpc("verificar_cadastro_aluno", {
+    p_email: String(email || "").trim().toLowerCase(),
+    p_cpf: onlyDigits(rawCpf)
+  });
+  if (error) throw error;
+  return data || { cpf_existe: false, email_existe: false };
+}
+
+cpfEl?.addEventListener("input", (e) => {
+  e.target.value = maskCPF(e.target.value);
+  validarCampoCPF();
+  toggleSubmit();
 });
+
+telEl?.addEventListener("input", (e) => {
+  e.target.value = maskPhone(e.target.value);
+  validarTelefone();
+  toggleSubmit();
+});
+
+nomeEl?.addEventListener("input", () => {
+  validarNome();
+  toggleSubmit();
+});
+
+nascEl?.addEventListener("input", () => {
+  validarNascimento();
+  toggleSubmit();
+});
+
+nascEl?.addEventListener("change", () => {
+  validarNascimento();
+  toggleSubmit();
+});
+
+emailEl?.addEventListener("input", () => {
+  validarEmail();
+  validarConfirmacaoEmail();
+  if (cadastroRecoveryBox) cadastroRecoveryBox.hidden = true;
+  toggleSubmit();
+});
+
+confEmailEl?.addEventListener("input", () => {
+  validarConfirmacaoEmail();
+  toggleSubmit();
+});
+
+senhaEl?.addEventListener("input", () => {
+  validarSenha();
+  validarConfirmacao();
+  toggleSubmit();
+});
+
+confEl?.addEventListener("input", () => {
+  validarConfirmacao();
+  toggleSubmit();
+});
+
+objetivoEl?.addEventListener("change", () => {
+  validarObjetivo();
+  toggleSubmit();
+});
+
+termosEl?.addEventListener("change", () => {
+  toggleSubmit();
+});
+
+form?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  showMsg("", "ok");
+
+  toggleSubmit();
+  if (btnEnviar?.disabled) {
+    showMsg("Preencha corretamente todos os campos.", "error");
+    return;
+  }
+
+  const payloadAluno = {
+    nome: nomeEl.value.trim(),
+    cpf: onlyDigits(cpfEl.value),
+    data_nascimento: nascEl.value,
+    email: emailEl.value.trim().toLowerCase(),
+    telefone: onlyDigits(telEl.value),
+    objetivo: objetivoEl.value,
+    status: "ATIVO"
+  };
+
+  try {
+    btnEnviar.disabled = true;
+    btnEnviar.textContent = "Enviando...";
+
+    const disponibilidade = await checkRegistrationExists(payloadAluno.email, payloadAluno.cpf);
+    if (disponibilidade.cpf_existe) {
+      setInvalid(cpfEl, fb.cpf, "CPF já cadastrado.");
+      showMsg("Este CPF já possui cadastro. Se você digitou o e-mail errado ou ainda não confirmou a conta, use a recuperação abaixo.", "error");
+      if (cadastroRecoveryBox) cadastroRecoveryBox.hidden = false;
+      btnEnviar.disabled = false;
+      btnEnviar.textContent = "Criar conta";
+      return;
+    }
+
+    if (disponibilidade.email_existe) {
+      setInvalid(emailEl, fb.email, "E-mail já cadastrado.");
+      showMsg("Este e-mail já está cadastrado. Entre na conta ou use a recuperação de acesso.", "error");
+      if (cadastroRecoveryBox) cadastroRecoveryBox.hidden = false;
+      btnEnviar.disabled = false;
+      btnEnviar.textContent = "Criar conta";
+      return;
+    }
+
+    const emailConfirmado = window.AltitudeDialog
+      ? await window.AltitudeDialog.confirm({
+          title: "Confirme seu e-mail",
+          message: `O link de ativação será enviado para ${payloadAluno.email}. Confirme se o endereço está correto.`,
+          confirmText: "O e-mail está correto"
+        })
+      : window.confirm(`O link de ativação será enviado para ${payloadAluno.email}. O e-mail está correto?`);
+    if (!emailConfirmado) {
+      btnEnviar.disabled = false;
+      btnEnviar.textContent = "Criar conta";
+      emailEl?.focus();
+      return;
+    }
+
+    const { data: authData, error: authError } = await sb.auth.signUp({
+      email: payloadAluno.email,
+      password: senhaEl.value,
+      options: {
+        emailRedirectTo: location.origin+'/edital-vertical/',
+        data: {
+          perfil: "ALUNO",
+          nome: payloadAluno.nome,
+          cpf: payloadAluno.cpf,
+          data_nascimento: payloadAluno.data_nascimento,
+          telefone: payloadAluno.telefone,
+          objetivo: payloadAluno.objetivo
+        }
+      }
+    });
+
+    if (authError) throw authError;
+    if (!authData?.user?.id) throw new Error("Usuário criado sem ID.");
+
+    const confirmacaoPendente = !authData.session;
+    form.reset();
+    setAuthTab('login');
+    qs('#loginEmail').value=payloadAluno.email;
+    if(confirmacaoPendente)showAuthMessage('Cadastro enviado. Confira seu e-mail para ativar a conta.');
+    else await entrarComContaAltitude(authData.session,true);
+  } catch (err) {
+    console.error(err);
+    showMsg(err.message || "Erro ao cadastrar.", "error");
+  } finally {
+    btnEnviar.textContent = "Criar conta";
+    toggleSubmit();
+  }
+});
+
+})();
 qs('#logoutBtn')?.addEventListener('click',async()=>{
   sessionStorage.setItem('ev_sso_manual_logout','1');
   if(supabaseClient) await supabaseClient.auth.signOut();
   currentUser=null;
   updateAuthUI();
 });
-setAuthTab('login');
+if(recovering)startRecovery();else setAuthTab('login');
 updateAuthUI();
 initSupabase().then(async()=>{
   const {data}=await altitudeAuth.auth.getSession();
-  if(data?.session && !currentUser && sessionStorage.getItem('ev_sso_manual_logout')!=='1'){
+  if(!recovering && data?.session && !currentUser && sessionStorage.getItem('ev_sso_manual_logout')!=='1'){
     await entrarComContaAltitude(data.session);
   }
 }).catch(error=>console.warn('Inicialização de contas:',error.message));
